@@ -5,8 +5,13 @@ export default function AppLayoutTest() {
     return (
         <AppLayout>
 
-            <h1>Content</h1>
-            <p>Put your page content here</p>
+            {/* Add your page-specific content/components here. */}
+            <div>
+                <div style={{ minHeight: "1500px" }}>
+                    <h1>Home Page</h1>
+                    <p>Welcome to Relay!</p>
+                </div>
+            </div>
 
         </AppLayout>
     )
