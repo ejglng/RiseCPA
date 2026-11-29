@@ -1,0 +1,38 @@
+.topbar-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 32px;
+    height: 32px;
+    background-color: transparent;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.topbar-item:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.topbar-item__tooltip {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 8px;
+    background-color: #ffffff;
+    color: #2D322F;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.topbar-item:hover .topbar-item__tooltip {
+    display: block;
+}
