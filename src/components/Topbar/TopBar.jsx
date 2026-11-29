@@ -1,5 +1,6 @@
 import "./TopBar.css";
 import TopBarItem from "./TopBarItem";
+import TopBarSearch from "./TopBarSearch";
 
 export default function TopBar() {
 
@@ -15,7 +16,7 @@ export default function TopBar() {
             </div>
 
             <div className="topbar__center">
-
+                <TopBarSearch />
             </div>
 
             <div className="topbar__right">
