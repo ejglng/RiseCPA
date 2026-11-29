@@ -34,7 +34,7 @@ export default function TopBar() {
 
                 <TopBarItem
                     icon="/icons/Guide_Top.svg"
-                    label="Help"
+                    label="User Guide"
                     size={50}
                 />
 

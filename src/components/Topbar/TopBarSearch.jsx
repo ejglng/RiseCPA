@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getDepartments, searchDocuments } from "../../../relay/src/data/dataLayer";
 import "./TopBarSearch.css";
 
 export default function TopBarSearch() {
