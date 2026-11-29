@@ -4,9 +4,9 @@
     align-items: center;
     gap: 6px;
     width: 56px;
-    min-height: 100vh;
     padding: 8px 12px;
     background-color: #2D322F;
+    flex-shrink: 0;
 }
 
 
