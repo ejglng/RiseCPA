@@ -1,9 +1,25 @@
+"use client";
+
+import { useState } from "react";
 import "./TopBarSearch.css";
 
 export default function TopBarSearch() {
 
+    const [keyword, setKeyword] = useState("");
+    const [department, setDepartment] = useState("all");
+
+    function handleSubmit(event) {
+        event.preventDefault();
+
+        console.log(keyword);
+        console.log(department);
+    }
+
     return (
-        <form className="topbar-search">
+        <form 
+            className="topbar-search"
+            onSubmit={handleSubmit}
+        >
 
             <img
                 className="topbar-search__icon"
@@ -15,9 +31,15 @@ export default function TopBarSearch() {
                 className="topbar-search__input"
                 type="text"
                 placeholder="Search document"
+                value={keyword}
+                onChange={(event) => setKeyword(event.target.value)}
             />
 
-            <select className="topbar-search__select">
+            <select 
+                className="topbar-search__select"
+                value={department}
+                onChange={(event) => setDepartment(event.target.value)}
+            >
                 <option value="all">All departments</option>
                 <option value="accounting">Accounting</option>
                 <option value="tax">Tax</option>
