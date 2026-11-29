@@ -1,3 +1,7 @@
+-- =====================================================================
+-- Migration 01 · Auto Enable Row Level Security (RLS)
+-- =====================================================================
+
 -- Automatically enable Row Level Security on every new table in the public schema.
 -- Works for tables made via migrations, the SQL Editor, the CLI or the dashboard.
 
