@@ -1,9 +1,9 @@
 import "./TopBarItem.css";
 
-export default function TopBarItem({ icon, label, size }) {
+export default function TopBarItem({ icon, label, size, onClick }) {
 
     return (
-        <button className="topbar-item">
+        <button className="topbar-item" onClick={onClick}>
             <img
                 className="topbar-item__icon"
                 src={icon}

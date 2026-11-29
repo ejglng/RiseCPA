@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 import "./TopBar.css";
 import TopBarItem from "./TopBarItem";
 import TopBarSearch from "./TopBarSearch";
@@ -22,7 +26,13 @@ export default function TopBar() {
         message: '"Accounts Payable Process" is ready to publish.',
         date: "Nov 23, 2025"
     }
-];
+    ];
+
+    const [isNotificationOpen, setIsNotificationOpen] = useState(false);
+
+    function toggleNotification() {
+        setIsNotificationOpen(!isNotificationOpen);
+    }
 
     return (
         <header className="topbar">
@@ -52,9 +62,12 @@ export default function TopBar() {
                         icon="/icons/Notification_normal.svg"
                         label="Notifications"
                         size={20}
+                        onClick={toggleNotification}
                     />
 
-                    <NotificationPanel notifications={notifications} />
+                    {isNotificationOpen && (
+                        <NotificationPanel notifications={notifications} />
+                    )}
 
                 </div>
 
