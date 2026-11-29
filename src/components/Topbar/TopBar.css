@@ -49,3 +49,7 @@
 .topbar__avatar:hover {
     background-color: #B5D5E7;
 }
+
+.topbar__notification {
+    position: relative;
+}
