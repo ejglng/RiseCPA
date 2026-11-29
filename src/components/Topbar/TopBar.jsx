@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 
 import "./TopBar.css";
 import TopBarItem from "./TopBarItem";
@@ -29,10 +29,30 @@ export default function TopBar() {
     ];
 
     const [isNotificationOpen, setIsNotificationOpen] = useState(false);
+    const notificationRef = useRef(null);
 
     function toggleNotification() {
         setIsNotificationOpen(!isNotificationOpen);
     }
+
+    useEffect(() => {
+
+    function handleOutsideClick(event) {
+        if (
+            notificationRef.current &&
+            !notificationRef.current.contains(event.target)
+        ) {
+            setIsNotificationOpen(false);
+        }
+        }
+
+        document.addEventListener("mousedown", handleOutsideClick);
+
+        return () => {
+            document.removeEventListener("mousedown", handleOutsideClick);
+        };
+
+    }, []);
 
     return (
         <header className="topbar">
@@ -56,12 +76,12 @@ export default function TopBar() {
                 size={50}
                 />
 
-                <div className="topbar__notification">
+                <div className="topbar__notification" ref={notificationRef}>
 
                     <TopBarItem
                         icon="/icons/Notification_normal.svg"
                         label="Notifications"
-                        size={20}
+                        size={50}
                         onClick={toggleNotification}
                     />
 
