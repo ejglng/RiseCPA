@@ -13,6 +13,7 @@ export default function TextLinkTest() {
                 Sign up
             </TextLink>
 
+            {/* Text Link with icon */}
             <TextLink icon="/icons/arrow-up-right.svg">
                 Need Help?
             </TextLink>
