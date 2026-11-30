@@ -9,11 +9,12 @@ export default function Input({
     onChange,
     error,
     disabled = false,
-    required = false
+    required = false,
+    width = "100%"
 }) {
 
     return (
-        <div className="input-field">
+        <div className="input-field" style={{ width: width }}>
 
             <label className="input-field__label" htmlFor={name}>
                 {label}

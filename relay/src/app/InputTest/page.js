@@ -10,6 +10,7 @@ export default function InputTest() {
                 name="fullname"
                 label="Full name"
                 placeholder="Enter your name"
+                width="300px"
             />
 
             <Input
@@ -18,6 +19,7 @@ export default function InputTest() {
                 label="Email address"
                 placeholder="Enter your email"
                 required={true}
+                width="300px"
             />
 
             <Input
@@ -25,6 +27,7 @@ export default function InputTest() {
                 name="password"
                 label="Password"
                 placeholder="Enter your password"
+                width="300px"
             />
 
             <Input
@@ -33,6 +36,7 @@ export default function InputTest() {
                 label="Company name"
                 value="Rise CPA"
                 disabled={true}
+                width="300px"
             />
 
             <Input
@@ -41,6 +45,7 @@ export default function InputTest() {
                 label="Email address"
                 placeholder="Enter your email"
                 error="Please enter a valid email address."
+                width="300px"
             />
 
         </div>
