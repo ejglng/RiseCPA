@@ -1,0 +1,42 @@
+import "./Input.css";
+
+export default function Input({
+    type = "text",
+    label,
+    placeholder,
+    name,
+    value,
+    onChange,
+    error,
+    disabled = false,
+    required = false
+}) {
+
+    return (
+        <div className="input-field">
+
+            <label className="input-field__label" htmlFor={name}>
+                {label}
+            </label>
+
+            <input
+                className="input-field__input"
+                id={name}
+                type={type}
+                name={name}
+                placeholder={placeholder}
+                value={value}
+                onChange={onChange}
+                disabled={disabled}
+                required={required}
+            />
+
+            {error && (
+                <p className="input-field__error">
+                    {error}
+                </p>
+            )}
+
+        </div>
+    )
+}
