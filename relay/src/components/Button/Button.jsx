@@ -6,7 +6,8 @@ export default function Button({
     type = "button",
     onClick,
     disabled = false,
-    width = "auto"
+    width = "auto",
+    fontSize = "17px"
 }) {
 
     return (
@@ -15,7 +16,7 @@ export default function Button({
             type={type}
             onClick={onClick}
             disabled={disabled}
-            style={{ width: width }}
+            style={{ width: width, fontSize: fontSize }}
         >
             {children}
         </button>
