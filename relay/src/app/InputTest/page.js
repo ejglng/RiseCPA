@@ -4,7 +4,7 @@ export default function InputTest() {
 
     return (
         <div>
-
+            {/* Text Input */}
             <Input
                 type="text"
                 name="fullname"
@@ -12,7 +12,7 @@ export default function InputTest() {
                 placeholder="Enter your name"
                 width="300px"
             />
-
+            {/* Email Input */}
             <Input
                 type="email"
                 name="email"
@@ -21,7 +21,7 @@ export default function InputTest() {
                 required={true}
                 width="300px"
             />
-
+            {/* Password Input */}
             <Input
                 type="password"
                 name="password"
@@ -29,7 +29,7 @@ export default function InputTest() {
                 placeholder="Enter your password"
                 width="300px"
             />
-
+            {/* Disabled Input */}
             <Input
                 type="text"
                 name="company"
@@ -38,7 +38,7 @@ export default function InputTest() {
                 disabled={true}
                 width="300px"
             />
-
+            {/* INput Error */}
             <Input
                 type="email"
                 name="test-email"
