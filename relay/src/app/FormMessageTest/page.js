@@ -21,6 +21,7 @@ export default function FormMessageTest() {
                 Please check your email.
             </FormMessage>
 
+            {/* Variant Width fontsize */}
             <FormMessage
                 variant="error"
                 width="300px"
