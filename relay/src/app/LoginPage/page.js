@@ -7,6 +7,21 @@ import FormMessage from "../../components/FormMessage/FormMessage";
 
 export default function LoginPage() {
 
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [errorMessage, setErrorMessage] = useState("");
+
+    function handleSubmit(event) {
+
+        event.preventDefault();
+
+        setErrorMessage("");
+
+        console.log("Email:", email);
+        console.log("Form submitted!");
+
+    }
+
     return (
         <main className="login">
 
@@ -78,13 +93,18 @@ export default function LoginPage() {
                     </div>
 
                     {/* Login form */}
-                    <form className="login__form">
+                    <form
+                         className="login__form"
+                         onSubmit={handleSubmit}
+                    >   
 
                         <Input
                             type="email"
                             name="email"
                             label="Email address"
                             placeholder="Enter your email"
+                            value={email}
+                            onChange={(event) => setEmail(event.target.value)}
                             required
                         />
 
@@ -95,6 +115,8 @@ export default function LoginPage() {
                                 name="password"
                                 label="Password"
                                 placeholder="Enter your password"
+                                value={password}
+                                onChange={(event) => setPassword(event.target.value)}
                                 required
                             />
 
