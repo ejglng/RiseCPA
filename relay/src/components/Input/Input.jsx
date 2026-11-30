@@ -16,9 +16,11 @@ export default function Input({
     return (
         <div className="input-field" style={{ width: width }}>
 
-            <label className="input-field__label" htmlFor={name}>
-                {label}
-            </label>
+            {label && (
+                <label className="input-field__label" htmlFor={name}>
+                    {label}
+                </label>
+            )}
 
             <input
                 className={`input-field__input ${error ? "input-field__input--error" : ""}`}
