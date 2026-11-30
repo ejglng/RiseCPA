@@ -20,7 +20,7 @@ export default function Input({
             </label>
 
             <input
-                className="input-field__input"
+                className={`input-field__input ${error ? "input-field__input--error" : ""}`}
                 id={name}
                 type={type}
                 name={name}
