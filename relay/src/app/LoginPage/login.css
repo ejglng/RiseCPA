@@ -1,0 +1,40 @@
+.login {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.login__brand {
+    width: 66%;
+    background-color: #142C24;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login__panel {
+    width: 34%;
+    background-color: #FFFFFF;
+    color: #2D322F;
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    box-sizing: border-box;
+}
+
+.login__header {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.login__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login__footer {
+    text-align: center;
+}
