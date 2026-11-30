@@ -3,6 +3,7 @@
     flex-direction: column;
     gap: 24px;
     width: 100%;
+    min-width: 0;
 }
 
 .find-documents__header {
@@ -13,4 +14,183 @@
 
 .find-documents__header p {
     color: #626570;
+}
+
+.find-documents__controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.find-documents__search {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.find-documents__search-input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #171717;
+}
+
+.find-documents__search-button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background-color: #07875a;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.find-documents__filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 16px;
+}
+
+.find-documents__clear-button {
+    padding: 10px 12px;
+    border: none;
+    background: transparent;
+    color: #07875a;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.find-documents__results {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.find-documents__count {
+    font-size: 14px;
+    color: #626570;
+}
+
+.find-documents__table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+}
+
+.find-documents__table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    font-size: 14px;
+    text-align: left;
+}
+
+.find-documents__table th {
+    padding: 12px 16px;
+    background-color: #f5f6f5;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #626570;
+}
+
+.find-documents__table td {
+    padding: 16px;
+    border-top: 1px solid #e5e7eb;
+    vertical-align: middle;
+    color: #171717;
+}
+
+.find-documents__table tbody tr:hover {
+    background-color: #f5f9f7;
+}
+
+.find-documents__file {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.find-documents__file-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.find-documents__file-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.find-documents__file-name {
+    margin: 0;
+    font-weight: 600;
+}
+
+.find-documents__file-version {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 6px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #07875a;
+    background-color: #edf7f1;
+    border: 1px solid #b5dfc7;
+    border-radius: 4px;
+}
+
+.find-documents__file-path {
+    margin: 0;
+    font-size: 12px;
+    color: #626570;
+}
+
+.find-documents__col-name {
+    width: 40%;
+}
+
+.find-documents__col-published,
+.find-documents__col-category {
+    width: 12%;
+}
+
+.find-documents__col-department {
+    width: 22%;
+}
+
+.find-documents__col-modified {
+    width: 14%;
+}
+
+@media (max-width: 768px) {
+    .find-documents__filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .find-documents__filters {
+        grid-template-columns: 1fr;
+    }
+
+    .find-documents__search {
+        flex-direction: column;
+    }
 }
