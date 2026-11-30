@@ -1,0 +1,16 @@
+.find-documents {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+}
+
+.find-documents__header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.find-documents__header p {
+    color: #626570;
+}
