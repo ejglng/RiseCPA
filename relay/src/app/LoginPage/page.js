@@ -1,11 +1,16 @@
 import "./login.css";
 
+import Input from "../../components/Input/Input";
+import Button from "../../components/Button/Button";
+import TextLink from "../../components/TextLink/TextLink";
+import FormMessage from "../../components/FormMessage/FormMessage";
+
 export default function LoginPage() {
 
     return (
         <main className="login">
 
-            {/* Left section */}
+            {/* Left brand section */}
             <section className="login__brand">
 
                 <img
@@ -44,18 +49,125 @@ export default function LoginPage() {
             {/* Right login section */}
             <section className="login__panel">
 
-                <header 
-                    className="login__header"
-                    icon="/icons/Arrow-login.png">
-                    Need Help?
+                {/* Header */}
+                <header className="login__header">
+
+                    <TextLink
+                        href="#"
+                        fontSize="14px"
+                        icon="/icons/Arrow-login.png"
+                    >
+                        Need Help?
+                    </TextLink>
+
                 </header>
 
+                {/* Main login content */}
                 <div className="login__content">
-                    <h1>Welcome Back</h1>
+
+                    <div className="login__intro">
+
+                        <h1 className="login__title">
+                            Welcome Back
+                        </h1>
+
+                        <p className="login__intro-text">
+                            Log in to your Relay workspace.
+                        </p>
+
+                    </div>
+
+                    {/* Login form */}
+                    <form className="login__form">
+
+                        <Input
+                            type="email"
+                            name="email"
+                            label="Email address"
+                            placeholder="Enter your email"
+                            required
+                        />
+
+                        <div className="login__password-group">
+
+                            <Input
+                                type="password"
+                                name="password"
+                                label="Password"
+                                placeholder="Enter your password"
+                                required
+                            />
+
+                            <div className="login__forgot">
+
+                                <TextLink
+                                    href="#"
+                                    fontSize="14px"
+                                >
+                                    Forgot password?
+                                </TextLink>
+
+                            </div>
+
+                        </div>
+
+                        <Button
+                            variant="primary"
+                            type="submit"
+                            width="100%"
+                            fontSize="16px"
+                        >
+                            Log in
+                        </Button>
+
+                    </form>
+
+                    {/* Sign up */}
+                    <div className="login__signup">
+
+                        <span>Don't have an account?</span>
+
+                        <TextLink
+                            href="#"
+                            fontSize="14px"
+                            fontWeight="500"
+                        >
+                            Sign up
+                        </TextLink>
+
+                    </div>
+
                 </div>
 
+                {/* Footer */}
                 <footer className="login__footer">
-                    Privacy Policy | Terms of Use
+
+                    <div className="login__footer-links">
+
+                        <TextLink
+                            href="#"
+                            variant="secondary"
+                            fontSize="12px"
+                        >
+                            Privacy Policy
+                        </TextLink>
+
+                        <span>·</span>
+
+                        <TextLink
+                            href="#"
+                            variant="secondary"
+                            fontSize="12px"
+                        >
+                            Terms of Use
+                        </TextLink>
+
+                    </div>
+
+                    <p className="login__copyright">
+                        © 2026 Relay. All rights reserved.
+                    </p>
+
                 </footer>
 
             </section>
