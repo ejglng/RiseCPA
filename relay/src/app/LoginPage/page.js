@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 import "./login.css";
 
 import Input from "../../components/Input/Input";
@@ -17,8 +21,17 @@ export default function LoginPage() {
 
         setErrorMessage("");
 
-        console.log("Email:", email);
-        console.log("Form submitted!");
+        if (!email.trim() || !password.trim()) {
+            setErrorMessage("Please enter your email and password.");
+            return;
+        }
+
+        if (!email.includes("@")) {
+            setErrorMessage("Please enter a valid email address.");
+            return;
+        }
+
+        console.log("Form submitted successfully!");
 
     }
 
@@ -96,7 +109,12 @@ export default function LoginPage() {
                     <form
                          className="login__form"
                          onSubmit={handleSubmit}
-                    >   
+                         noValidate
+                    >
+
+                        <FormMessage variant="error">
+                            {errorMessage}
+                        </FormMessage>   
 
                         <Input
                             type="email"
