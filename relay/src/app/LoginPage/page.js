@@ -7,11 +7,38 @@ export default function LoginPage() {
 
             {/* Left section */}
             <section className="login__brand">
+
                 <img
-                    className="login__brand-image"
-                    src="/images/login-brand.png"
-                    alt="Relay – Keep Your Information Moving. AI-Assisted Document Management."
+                    className="login__logo"
+                    src="/images/login-logo.png"
+                    alt="Relay"
                 />
+
+                <div className="login__brand-content">
+
+                    <img
+                        className="login__mockup"
+                        src="/images/login-mockup.png"
+                        alt="Relay dashboard preview"
+                    />
+
+                    <h2 className="login__slogan">
+                        Keep Your
+                        <br />
+                        Information Moving
+                    </h2>
+
+                    <h3 className="login__subtitle">
+                        AI-Assisted Document Management
+                    </h3>
+
+                    <p className="login__description">
+                        A clear process for submitting, reviewing,
+                        publishing, and accessing documents.
+                    </p>
+
+                </div>
+
             </section>
 
             {/* Right login section */}
