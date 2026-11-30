@@ -7,13 +7,19 @@ export default function LoginPage() {
 
             {/* Left section */}
             <section className="login__brand">
-                <h1>Brand Section</h1>
+                <img
+                    className="login__brand-image"
+                    src="/images/login-brand.png"
+                    alt="Relay – Keep Your Information Moving. AI-Assisted Document Management."
+                />
             </section>
 
             {/* Right login section */}
             <section className="login__panel">
 
-                <header className="login__header">
+                <header 
+                    className="login__header"
+                    icon="/icons/Arrow-login.png">
                     Need Help?
                 </header>
 

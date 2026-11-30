@@ -7,10 +7,16 @@
 .login__brand {
     width: 66%;
     background-color: #142C24;
-    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
+}
+
+.login__brand-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .login__panel {
