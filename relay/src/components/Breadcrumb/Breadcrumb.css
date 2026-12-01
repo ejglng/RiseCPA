@@ -1,0 +1,39 @@
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    line-height: 1.5;
+    font-family: inherit;
+}
+
+.breadcrumb__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.breadcrumb__link {
+    color: #287B58;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 400;
+}
+
+.breadcrumb__link:hover {
+    color: #005D40;
+}
+
+.breadcrumb__link:focus-visible {
+    outline: 2px solid #287B58;
+    outline-offset: 3px;
+}
+
+.breadcrumb__separator {
+    color: #626262;
+}
+
+.breadcrumb__current {
+    color: #287B58;
+    font-weight: 500;
+}
