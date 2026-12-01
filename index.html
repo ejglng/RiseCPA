@@ -13,7 +13,10 @@
         />
     </head>
     <body>
-        <section class="c-search">
+        <form
+            class="c-search"
+            role="search"
+        >
             <svg
                 class="c-search__icon"
                 viewBox="0 0 24 24"
@@ -39,29 +42,33 @@
                 <input
                     class="c-search__input"
                     type="text"
+                    name="query"
                     placeholder="Search document"
                 />
 
                 <div class="c-search__folder">
                     <select
                         class="c-search__select"
+                        name="folder"
                         aria-label="Folder"
                     >
-                        <option>All folders</option>
-                        <option>Accounting</option>
-                        <option>Human Resources</option>
-                        <option>Operations/Innovations</option>
-                        <option>Tax</option>
-                        <option>Assurance</option>
-                        <option>Advisory</option>
-                        <option>Finance</option>
-                        <option>IT</option>
-                        <option>Marketing</option>
-                        <option>Client Services</option>
-                        <option>Payroll</option>
-                        <option>Bookkeeping</option>
-                        <option>Compliance</option>
-                        <option>Administration</option>
+                        <option value="all">All folders</option>
+                        <option value="accounting">Accounting</option>
+                        <option value="hr">Human Resources</option>
+                        <option value="operations/innovations">
+                            Operations/Innovations
+                        </option>
+                        <option value="tax">Tax</option>
+                        <option value="assurance">Assurance</option>
+                        <option value="advisory">Advisory</option>
+                        <option value="finance">Finance</option>
+                        <option value="it">IT</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="client services">Client Services</option>
+                        <option value="payroll">Payroll</option>
+                        <option value="bookkeeping">Bookkeeping</option>
+                        <option value="compliance">Compliance</option>
+                        <option value="admin">Administration</option>
                     </select>
                     <svg
                         class="c-search__chevron"
@@ -99,6 +106,6 @@
                     </svg>
                 </button>
             </div>
-        </section>
+        </form>
     </body>
 </html>
