@@ -4,48 +4,46 @@ export default function InputTest() {
 
     return (
         <div>
-            {/* Text Input */}
+           {/* Multiline Input */}
             <Input
-                type="text"
-                name="fullname"
-                label="Full name"
-                placeholder="Enter your name"
+                name="description"
+                label="Description"
+                placeholder="Enter document description"
+                multiline={false}
+                rows={4}
                 width="300px"
             />
-            {/* Email Input */}
+
+            {/* Multiline Input with custom rows */}
             <Input
-                type="email"
-                name="email"
-                label="Email address"
-                placeholder="Enter your email"
-                required={true}
-                width="300px"
+                name="notes"
+                label="Additional Notes"
+                placeholder="Enter your notes"
+                multiline={true}
+                rows={6}
+                width="400px"
             />
-            {/* Password Input */}
+
+            {/* Multiline Input Error */}
             <Input
-                type="password"
-                name="password"
-                label="Password"
-                placeholder="Enter your password"
+                name="comments"
+                label="Comments"
+                placeholder="Enter your comments"
+                multiline={true}
+                rows={3}
                 width="300px"
+                error="Please enter your comments."
             />
-            {/* Disabled Input */}
+
+            {/* Disabled Multiline Input */}
             <Input
-                type="text"
-                name="company"
-                label="Company name"
-                value="Rise CPA"
+                name="disabled-description"
+                label="Description"
+                value="This description cannot be edited."
+                multiline={true}
+                rows={3}
+                width="300px"
                 disabled={true}
-                width="300px"
-            />
-            {/* INput Error */}
-            <Input
-                type="email"
-                name="test-email"
-                label="Email address"
-                placeholder="Enter your email"
-                error="Please enter a valid email address."
-                width="300px"
             />
 
         </div>

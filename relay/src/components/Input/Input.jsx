@@ -10,7 +10,9 @@ export default function Input({
     error,
     disabled = false,
     required = false,
-    width = "100%"
+    width = "100%",
+    multiline = false,
+    rows = 4
 }) {
 
     return (
@@ -22,17 +24,35 @@ export default function Input({
                 </label>
             )}
 
-            <input
-                className={`input-field__input ${error ? "input-field__input--error" : ""}`}
-                id={name}
-                type={type}
-                name={name}
-                placeholder={placeholder}
-                value={value}
-                onChange={onChange}
-                disabled={disabled}
-                required={required}
-            />
+            {multiline ? (
+
+                <textarea
+                    className={`input-field__input input-field__textarea ${error ? "input-field__input--error" : ""}`}
+                    id={name}
+                    name={name}
+                    placeholder={placeholder}
+                    value={value}
+                    onChange={onChange}
+                    disabled={disabled}
+                    required={required}
+                    rows={rows}
+                />
+
+            ) : (
+
+                <input
+                    className={`input-field__input ${error ? "input-field__input--error" : ""}`}
+                    id={name}
+                    type={type}
+                    name={name}
+                    placeholder={placeholder}
+                    value={value}
+                    onChange={onChange}
+                    disabled={disabled}
+                    required={required}
+                />
+
+            )}
 
             {error && (
                 <p className="input-field__error">
