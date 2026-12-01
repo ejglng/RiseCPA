@@ -14,16 +14,47 @@
     </head>
     <body>
         <section class="c-search">
-            <input
-                class="search"
-                placeholder="Search"
-            />
-            <button
-                class="search-button"
-                type="submit"
-            >
-                Search
-            </button>
+            <!-- add icon -->
+
+            <div class="c-search__controls">
+                <input
+                    class="c-search__input"
+                    type="text"
+                    placeholder="Search document"
+                />
+
+                <div class="c-search__folder">
+                    <select
+                        class="c-search__select"
+                        aria-label="Folder"
+                    >
+                        <option>All folders</option>
+                        <option>Accounting</option>
+                        <option>Human Resources</option>
+                        <option>Operations/Innovations</option>
+                        <option>Tax</option>
+                        <option>Assurance</option>
+                        <option>Advisory</option>
+                        <option>Finance</option>
+                        <option>IT</option>
+                        <option>Marketing</option>
+                        <option>Client Services</option>
+                        <option>Payroll</option>
+                        <option>Bookkeeping</option>
+                        <option>Compliance</option>
+                        <option>Administration</option>
+                    </select>
+
+                    <!-- add chevron -->
+                </div>
+                <button
+                    class="c-search__button"
+                    type="submit"
+                    aria-label="Search"
+                >
+                    <!-- add arrow -->
+                </button>
+            </div>
         </section>
     </body>
 </html>
