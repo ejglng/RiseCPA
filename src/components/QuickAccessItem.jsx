@@ -4,8 +4,8 @@ export default function QuickAccessItem({ title, desc, fileIcon }) {
   return (
     <div className='doc-item'>
       <img
-        className='file-icon'
         src={fileIcon}
+        className='file-icon'
         alt='icon'
       ></img>
       <p className='doc-item__title'>{title}</p>
