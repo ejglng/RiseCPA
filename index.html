@@ -14,7 +14,26 @@
     </head>
     <body>
         <section class="c-search">
-            <!-- add icon -->
+            <svg
+                class="c-search__icon"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                fill="none"
+            >
+                <circle
+                    cx="10.5"
+                    cy="10.5"
+                    r="7.5"
+                />
+                <line
+                    x1="16"
+                    y1="16"
+                    x2="22"
+                    y2="22"
+                />
+            </svg>
 
             <div class="c-search__controls">
                 <input
@@ -44,15 +63,40 @@
                         <option>Compliance</option>
                         <option>Administration</option>
                     </select>
-
-                    <!-- add chevron -->
+                    <svg
+                        class="c-search__chevron"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        fill="none"
+                    >
+                        <polyline points="4,8 12,16 20,8" />
+                    </svg>
                 </div>
                 <button
                     class="c-search__button"
                     type="submit"
                     aria-label="Search"
                 >
-                    <!-- add arrow -->
+                    <svg
+                        class="c-search__arrow"
+                        viewBox="0 0 32 24"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        fill="none"
+                    >
+                        <line
+                            x1="2"
+                            y1="12"
+                            x2="30"
+                            y2="12"
+                        />
+                        <polyline points="20,2 30,12 20,22" />
+                    </svg>
                 </button>
             </div>
         </section>

@@ -1,18 +1,88 @@
 .c-search {
-    border: 1px solid green;
-    border-radius: 25px;
-    padding: 10px;
-    width: 375px;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.5rem 1rem;
+    background: #fff;
+    border-radius: 0.5rem;
+    font-size: 1rem;
 }
 
-.search {
-    width: 300px;
-    height: 25px;
-    border-radius: 25px;
+.c-search__icon {
+    flex-shrink: 0;
+    width: 1.5em;
+    height: 1.5em;
+    color: #555;
 }
 
-.search-button {
-    height: 25px;
-    border-radius: 15px;
-    padding: 5px;
+.c-search__controls {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0.75rem;
+}
+
+.c-search__input {
+    min-width: 0;
+    padding: 0.5em 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 1.2em;
+}
+
+.c-search__input::placeholder {
+    color: #999;
+}
+
+.c-search__folder {
+    display: grid;
+}
+
+.c-search__select,
+.c-search__chevron {
+    grid-area: 1 / 1;
+}
+
+.c-search__select {
+    appearance: none;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    color: #111;
+    padding-right: 2.5em;
+    cursor: pointer;
+}
+
+.c-search__chevron {
+    align-self: center;
+    justify-self: end;
+    width: 1em;
+    height: 1em;
+    color: #444;
+    pointer-events: none;
+}
+
+.c-search__button {
+    display: grid;
+    place-items: center; /* centers the arrow in the stretched button */
+    padding: 0 0.25em;
+    border: none;
+    background: transparent;
+    color: #1f4d2e;
+    cursor: pointer;
+}
+
+.c-search__arrow {
+    width: 1.75em;
+    aspect-ratio: 32 / 24; /* matches the SVG's viewBox, so height follows */
+}
+
+.c-search__button:hover {
+    color: #346b46;
 }
