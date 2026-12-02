@@ -1,0 +1,39 @@
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.text-link--primary {
+    color: #287B58;
+}
+
+.text-link--primary:hover {
+    color: #005D40;
+}
+
+.text-link--secondary {
+    color: #626262;
+}
+
+.text-link--secondary:hover {
+    color: #2D322F;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+.text-link:focus-visible {
+    outline: 2px solid #287B58;
+    outline-offset: 4px;
+}
+
+.text-link__icon {
+    width: 1em;
+    height: 1em;
+    object-fit: contain;
+}
