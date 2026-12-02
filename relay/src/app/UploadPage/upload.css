@@ -1,0 +1,45 @@
+/* Main upload page */
+
+.upload-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+}
+
+
+/* Page heading */
+
+.upload-page__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.upload-page__title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2D322F;
+    margin: 0;
+}
+
+.upload-page__description {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #626262;
+    margin: 0;
+}
+
+
+/* Step indicator */
+
+.upload-page__progress {
+    width: 100%;
+}
+
+
+/* Step content */
+
+.upload-page__content {
+    width: 100%;
+}
