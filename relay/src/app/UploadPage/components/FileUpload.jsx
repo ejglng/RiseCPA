@@ -3,6 +3,8 @@
 import { useRef } from "react";
 import "./FileUpload.css";
 
+import Button from "../../../components/Button/Button";
+
 export default function FileUpload({
     file,
     onFileChange
@@ -42,13 +44,15 @@ export default function FileUpload({
 
             {file ? (
 
+                /* Selected file state */
+
                 <div className="file-upload__selected">
 
                     <div className="file-upload__file-info">
 
                         <img
                             className="file-upload__file-icon"
-                            src="/icons/upload-file.svg"
+                            src="/icons/Document.svg"
                             alt=""
                         />
 
@@ -87,11 +91,13 @@ export default function FileUpload({
 
             ) : (
 
+                /* Default upload state */
+
                 <div className="file-upload__empty">
 
                     <img
                         className="file-upload__icon"
-                        src="/icons/cloud-upload.svg"
+                        src="/icons/upload_file.svg"
                         alt=""
                     />
 
@@ -103,13 +109,15 @@ export default function FileUpload({
                         or browse files from your device
                     </p>
 
-                    <button
+                    <Button
+                        variant="primary"
                         type="button"
-                        className="file-upload__browse"
                         onClick={handleBrowse}
+                        fontSize="16px"
+                        width="160px"
                     >
                         Browse File
-                    </button>
+                    </Button>
 
                 </div>
 
