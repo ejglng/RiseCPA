@@ -1,12 +1,16 @@
 import Image from "next/image";
 import styles from "./page.module.css";
 
-import QuickAccessItem from "../components/QuickAccessItem";
+import DocReview from "../components/DocReview";
 
 export default function Home() {
   return (
     <div>
-      <QuickAccessItem></QuickAccessItem>
+      <DocReview
+        title='Employee Policy Manual'
+        status='Pending Review'
+        fileIcon='/icons/files/pdf.svg'
+      ></DocReview>
     </div>
   );
 }
