@@ -66,10 +66,7 @@ export default function LoginPage() {
             // Check whether the user has joined a firm
             if (!profile?.firm) {
 
-                setErrorMessage(
-                    "Your account is not connected to a workspace. Please contact your administrator."
-                );
-
+                router.replace("/WorkspaceSetupPage");
                 return;
 
             }

@@ -103,7 +103,7 @@ export default function SignUpPage() {
 
             } else {
 
-                setRegistrationStatus("workspace");
+                router.replace("/WorkspaceSetupPage");
 
             }
 
