@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 import "./upload.css";
 
@@ -15,6 +15,12 @@ import SubmissionStep from "./components/SubmissionStep";
 
 import { loadUploadOptions } from "./utils/uploadOptions";
 
+import {
+    getMyProfile,
+    uploadDraftFile,
+    suggestMetadata
+} from "../../data/dataLayer";
+
 export default function UploadPage() {
 
     const [file, setFile] = useState(null);
@@ -24,6 +30,12 @@ export default function UploadPage() {
     const [aiStatus, setAiStatus] = useState("idle");
 
     const [submission, setSubmission] = useState(null);
+
+    const [draft, setDraft] = useState(null);
+
+    // Track the current AI request
+    const requestId = useRef(0);
+    const requestInProgress = useRef(false);
 
     const [options, setOptions] = useState({
         departmentOptions: [],
@@ -61,14 +73,19 @@ export default function UploadPage() {
                 !data.categoryOptions.length ||
                 !data.folderOptions.length
             ) {
+
                 setOptionsError(
                     "No document options are available. Check your account and firm setup."
                 );
+
             }
 
         } catch (error) {
 
-            console.error("Failed to load upload options:", error);
+            console.error(
+                "Failed to load upload options:",
+                error
+            );
 
             setOptionsError(
                 "Unable to load document options. Please try again."
@@ -87,12 +104,22 @@ export default function UploadPage() {
 
         fetchOptions();
 
+        return () => {
+            requestId.current += 1;
+            requestInProgress.current = false;
+        };
+
     }, []);
 
     // Update the selected file and reset document details
     function handleFileChange(newFile) {
 
+        // Invalidate previous AI requests
+        requestId.current += 1;
+        requestInProgress.current = false;
+
         setFile(newFile);
+        setDraft(null);
 
         setForm({
             documentName: newFile?.name || "",
@@ -116,7 +143,8 @@ export default function UploadPage() {
             ...prev,
             [field]: value,
 
-            ...(field === "department" && prev.department !== value
+            ...(field === "department" &&
+                prev.department !== value
                 ? { folder: "" }
                 : {})
         }));
@@ -130,6 +158,12 @@ export default function UploadPage() {
 
         setCurrentStep(2);
 
+        if (aiStatus === "idle") {
+
+            generateSuggestions();
+
+        }
+
     }
 
     // Cancel the current upload
@@ -140,11 +174,105 @@ export default function UploadPage() {
 
     }
 
-    // AI integration placeholder
-    function generateSuggestions() {
+    // Upload the document and request AI suggestions
+    async function generateSuggestions() {
 
+        if (!file || requestInProgress.current) return;
+
+        requestInProgress.current = true;
+
+        const currentRequest = ++requestId.current;
+
+        setAiStatus("loading");
         setSuggestions(null);
-        setAiStatus("idle");
+
+        try {
+
+            // Check the current user's profile
+            const profile = await getMyProfile();
+
+            if (currentRequest !== requestId.current) return;
+
+            if (!profile) {
+
+                throw new Error(
+                    "Please log in and join a firm first."
+                );
+
+            }
+
+            // Check whether AI is enabled
+            if (!profile.firm.ai_enabled) {
+
+                setAiStatus("disabled");
+                return;
+
+            }
+
+            // Reuse the existing uploaded draft
+            let uploadedDraft = draft;
+
+            // Upload the file if necessary
+            if (!uploadedDraft) {
+
+                uploadedDraft = await uploadDraftFile(file);
+
+                if (currentRequest !== requestId.current) return;
+
+                setDraft(uploadedDraft);
+
+            }
+
+            // Request real AI suggestions
+            const result = await suggestMetadata({
+                storage_path: uploadedDraft.storage_path,
+                file_name: uploadedDraft.file_name,
+                description: form.description
+            });
+
+            // Ignore results from an outdated request
+            if (currentRequest !== requestId.current) return;
+
+            // AI is disabled
+            if (result === null) {
+
+                setAiStatus("disabled");
+                return;
+
+            }
+
+            // Validate the response
+            if (!result?.suggestions) {
+
+                throw new Error(
+                    "No valid AI suggestions were returned."
+                );
+
+            }
+
+            setSuggestions(result);
+            setAiStatus("success");
+
+        } catch (error) {
+
+            if (currentRequest !== requestId.current) return;
+
+            console.error(
+                "Failed to generate AI suggestions:",
+                error
+            );
+
+            setAiStatus("error");
+
+        } finally {
+
+            if (currentRequest === requestId.current) {
+
+                requestInProgress.current = false;
+
+            }
+
+        }
 
     }
 
@@ -160,7 +288,8 @@ export default function UploadPage() {
 
             const nextDepartment =
                 options.departmentOptions.some(
-                    option => option.value === suggestedDepartment
+                    option =>
+                        option.value === suggestedDepartment
                 )
                     ? suggestedDepartment
                     : prev.department;
@@ -170,7 +299,8 @@ export default function UploadPage() {
 
             const nextCategory =
                 options.categoryOptions.some(
-                    option => option.value === suggestedCategory
+                    option =>
+                        option.value === suggestedCategory
                 )
                     ? suggestedCategory
                     : prev.category;
@@ -189,7 +319,8 @@ export default function UploadPage() {
                 ...prev,
 
                 documentName:
-                    metadata.title?.value ?? prev.documentName,
+                    metadata.title?.value ??
+                    prev.documentName,
 
                 department:
                     nextDepartment,
@@ -205,10 +336,12 @@ export default function UploadPage() {
                             : prev.folder,
 
                 description:
-                    metadata.description?.value ?? prev.description,
+                    metadata.description?.value ??
+                    prev.description,
 
                 period:
-                    metadata.period?.value ?? prev.period
+                    metadata.period?.value ??
+                    prev.period
             };
 
         });
@@ -246,19 +379,26 @@ export default function UploadPage() {
             !form.description.trim() ||
             !/^\d{4}(-(0[1-9]|1[0-2]))?$/.test(form.period.trim())
         ) {
+
             return;
+
         }
 
         setSubmission({
+
             uploadedBy: "Test User",
 
-            dateSubmitted: new Date().toLocaleDateString("en-CA", {
-                year: "numeric",
-                month: "long",
-                day: "numeric"
-            }),
+            dateSubmitted: new Date().toLocaleDateString(
+                "en-CA",
+                {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric"
+                }
+            ),
 
             status: "Pending Review (Demo)"
+
         });
 
         setCurrentStep(3);
@@ -267,12 +407,16 @@ export default function UploadPage() {
 
     // Navigate to home page
     function handleHome() {
+
         console.log("Navigate to Home");
+
     }
 
     // Navigate to manage documents
     function handleManageDocuments() {
+
         console.log("Navigate to Manage Documents");
+
     }
 
     return (
@@ -292,15 +436,19 @@ export default function UploadPage() {
                 <div className="upload-page__heading">
 
                     <h1 className="upload-page__title">
+
                         {currentStep === 3
                             ? "Submission Details"
                             : "Upload Document"}
+
                     </h1>
 
                     <p className="upload-page__description">
+
                         {currentStep === 3
                             ? "Review your document submission details."
                             : "Upload a document and confirm its information before submitting it for review."}
+
                     </p>
 
                 </div>
@@ -308,7 +456,9 @@ export default function UploadPage() {
                 {/* Step indicator */}
                 <div className="upload-page__progress">
 
-                    <StepIndicator currentStep={currentStep} />
+                    <StepIndicator
+                        currentStep={currentStep}
+                    />
 
                 </div>
 
@@ -341,7 +491,8 @@ export default function UploadPage() {
 
                             )}
 
-                            {!optionsLoading && optionsError && (
+                            {!optionsLoading &&
+                                optionsError && (
 
                                 <div className="upload-page__options-error">
 
@@ -379,7 +530,9 @@ export default function UploadPage() {
 
                     )}
 
-                    {currentStep === 3 && file && submission && (
+                    {currentStep === 3 &&
+                        file &&
+                        submission && (
 
                         <SubmissionStep
                             file={file}
