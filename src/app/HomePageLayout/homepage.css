@@ -9,7 +9,6 @@
   padding: 1.5rem 2rem;
 }
 
-/* Welcome & Account */
 .homepage__header-section {
   margin-bottom: 1.2rem;
 }
@@ -56,7 +55,6 @@
   line-height: 1.2;
 }
 
-/* Search & Filter Controls */
 .homepage__search-section {
   display: flex;
   align-items: center;
@@ -100,9 +98,10 @@
   line-height: 1;
 }
 
-/* Action Tiles (Flexbox) */
 .homepage__actions-section {
-  margin-bottom: 2rem;
+  margin-bottom: 1.6rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 0.08rem solid #e5e7eb;
 }
 
 .homepage__action-tiles-row {
@@ -115,7 +114,6 @@
   flex: 1;
 }
 
-/* Two-Column Bottom Layout */
 .homepage__content-columns {
   display: flex;
   align-items: flex-start;
@@ -137,7 +135,6 @@
   margin: 0 0 1rem 0;
 }
 
-/* Subsections */
 .homepage__subsection {
   margin-bottom: 1.6rem;
 }
@@ -167,18 +164,16 @@
   text-decoration: underline;
 }
 
-/* Quick Access Grid */
 .homepage__quick-access-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem 1.6rem;
 }
 
-/* Guides & Resources + Company Policies Grid */
 .homepage__bottom-sub-columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.6rem;
+  gap: 1.2rem 1.6rem;
 }
 
 .homepage__sub-list {
@@ -187,7 +182,6 @@
   gap: 0.8rem;
 }
 
-/* Pending Review & Publish */
 .homepage__pending-tiles-row {
   display: flex;
   align-items: stretch;
@@ -202,5 +196,10 @@
 .homepage__doc-review-list {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 0.6rem;
+}
+
+.homepage__doc-review-list > * {
+  width: 100%;
 }
