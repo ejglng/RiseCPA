@@ -1,0 +1,67 @@
+.step-indicator {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 6px;
+}
+
+
+/* Step item */
+
+.step-indicator__item {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 6px;
+}
+
+.step-indicator__item:first-child {
+    flex: 0;
+}
+
+
+/* Step label */
+
+.step-indicator__label {
+    padding: 8px 20px;
+    background-color: #B6B6B6;
+    color: #FFFFFF;
+    border-radius: 24px;
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.step-indicator__label--active {
+    background-color: #287B58;
+}
+
+
+/* Connecting line */
+
+.step-indicator__line {
+    flex: 1;
+    height: 5px;
+    background-color: #D5D5D5;
+    border-radius: 4px;
+}
+
+.step-indicator__line--active {
+    background-color: #287B58;
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .step-indicator__label {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    .step-indicator__line {
+        height: 3px;
+    }
+
+}

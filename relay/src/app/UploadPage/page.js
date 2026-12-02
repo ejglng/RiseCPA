@@ -2,6 +2,7 @@ import "./upload.css";
 
 import AppLayout from "../../components/AppLayout/AppLayout";
 import Breadcrumb from "../../components/Breadcrumb/Breadcrumb";
+import StepIndicator from "./components/StepIndicator";
 
 export default function UploadPage() {
 
@@ -34,7 +35,7 @@ export default function UploadPage() {
 
                 {/* Step indicator */}
                 <div className="upload-page__progress">
-                    Step Indicator
+                    <StepIndicator currentStep={1} />
                 </div>
 
                 {/* Step content */}
