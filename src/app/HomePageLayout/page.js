@@ -129,7 +129,9 @@ export default function AppLayoutTest() {
       <div className='homepage__container'>
         <div className='homepage__content'>
           <div className='homepage__header-section'>
-            <p className='homepage__welcome-title'>Welcome back! Staff Name!</p>
+            <p className='homepage__welcome-title'>
+              Welcome back! Manager / Admin Name!
+            </p>
 
             <div className='homepage__account'>
               <img
