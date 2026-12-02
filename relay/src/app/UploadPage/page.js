@@ -14,12 +14,19 @@ import ReviewStep from "./components/ReviewStep";
 import SubmissionStep from "./components/SubmissionStep";
 
 import { loadUploadOptions } from "./utils/uploadOptions";
-import { getRequiredFields, validateRequiredFields } from "./utils/requiredFields";
+
+import {
+    getRequiredFields,
+    validateRequiredFields,
+    normalizeRequiredFields
+} from "./utils/requiredFields";
 
 import {
     getMyProfile,
     uploadDraftFile,
-    suggestMetadata
+    suggestMetadata,
+    submitDraft,
+    getSubmission
 } from "../../data/dataLayer";
 
 export default function UploadPage() {
@@ -33,6 +40,12 @@ export default function UploadPage() {
     const [submission, setSubmission] = useState(null);
 
     const [draft, setDraft] = useState(null);
+
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submissionError, setSubmissionError] = useState("");
+    const [aiApplied, setAiApplied] = useState(false);
+
+    const submittingRef = useRef(false);
 
     // Track the current AI request
     const requestId = useRef(0);
@@ -57,7 +70,7 @@ export default function UploadPage() {
         period: "",
         extraFields: {}
     });
-    
+
     // Load document options
     async function fetchOptions() {
 
@@ -107,8 +120,10 @@ export default function UploadPage() {
         fetchOptions();
 
         return () => {
+
             requestId.current += 1;
             requestInProgress.current = false;
+
         };
 
     }, []);
@@ -122,6 +137,8 @@ export default function UploadPage() {
 
         setFile(newFile);
         setDraft(null);
+        setAiApplied(false);
+        setSubmissionError("");
 
         setForm({
             documentName: newFile?.name || "",
@@ -140,7 +157,6 @@ export default function UploadPage() {
     }
 
     // Update individual form fields
-    // Update individual form fields
     function handleFormChange(field, value) {
 
         setForm(prev => {
@@ -155,6 +171,7 @@ export default function UploadPage() {
 
             return {
                 ...prev,
+
                 [field]: value,
 
                 ...(departmentChanged
@@ -218,7 +235,11 @@ export default function UploadPage() {
     // Upload the document and request AI suggestions
     async function generateSuggestions() {
 
-        if (!file || requestInProgress.current) return;
+        if (
+            !file ||
+            requestInProgress.current ||
+            submittingRef.current
+        ) return;
 
         requestInProgress.current = true;
 
@@ -234,7 +255,7 @@ export default function UploadPage() {
 
             if (currentRequest !== requestId.current) return;
 
-            if (!profile) {
+            if (!profile?.firm) {
 
                 throw new Error(
                     "Please log in and join a firm first."
@@ -320,7 +341,9 @@ export default function UploadPage() {
     // Apply AI suggestions to the document form
     function handleApplySuggestions(metadata) {
 
-        if (!metadata) return;
+        if (!metadata || submittingRef.current) return;
+
+        setAiApplied(true);
 
         setForm(prev => {
 
@@ -399,9 +422,17 @@ export default function UploadPage() {
 
     }
 
-    // Simulate document submission for frontend testing
-    function handleSubmit() {
+    // Submit the document and reuse an existing draft
+    async function handleSubmit() {
 
+        if (
+            submittingRef.current ||
+            requestInProgress.current
+        ) return;
+
+        setSubmissionError("");
+
+        // Validate category-specific required fields
         const requiredFields = getRequiredFields(
             form.category,
             options.publishingRules
@@ -412,16 +443,21 @@ export default function UploadPage() {
             form.extraFields
         );
 
+        // Validate selected department
         const validDepartment =
             options.departmentOptions.some(
-                option => option.value === form.department
+                option =>
+                    option.value === form.department
             );
 
+        // Validate selected category
         const validCategory =
             options.categoryOptions.some(
-                option => option.value === form.category
+                option =>
+                    option.value === form.category
             );
 
+        // Validate the selected folder
         const validFolder =
             options.folderOptions.some(
                 option =>
@@ -429,6 +465,7 @@ export default function UploadPage() {
                     option.departmentId === form.department
             );
 
+        // Validate all required document information
         if (
             !file ||
             optionsLoading ||
@@ -446,24 +483,170 @@ export default function UploadPage() {
 
         }
 
-        setSubmission({
+        // Prevent duplicate submission requests
+        submittingRef.current = true;
 
-            uploadedBy: "Test User",
+        setIsSubmitting(true);
 
-            dateSubmitted: new Date().toLocaleDateString(
-                "en-CA",
-                {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric"
-                }
-            ),
+        try {
 
-            status: "Pending Review (Demo)"
+            // Check the current user's profile
+            const profile = await getMyProfile();
 
-        });
+            if (!profile?.firm) {
 
-        setCurrentStep(3);
+                throw new Error(
+                    "Please log in and join a firm first."
+                );
+
+            }
+
+            // Reuse the existing uploaded draft
+            let uploadedDraft = draft;
+
+            // Upload the file if AI did not upload it
+            if (!uploadedDraft) {
+
+                uploadedDraft = await uploadDraftFile(file);
+
+                setDraft(uploadedDraft);
+
+            }
+
+            // Submit the document to the backend
+            const result = await submitDraft({
+
+                title: form.documentName.trim(),
+
+                department_id: form.department,
+
+                category: form.category,
+
+                folder_id: form.folder,
+
+                description: form.description.trim(),
+
+                period: form.period.trim(),
+
+                change_type: "new",
+
+                // Include additional publishing fields
+                ...normalizeRequiredFields(
+                    requiredFields,
+                    form.extraFields
+                ),
+
+                // Reuse the uploaded file
+                storage_path: uploadedDraft.storage_path,
+
+                file_name: uploadedDraft.file_name,
+
+                // Record whether AI suggestions were applied
+                ai_suggested: aiApplied
+
+            });
+
+            // Validate the submission response
+            if (!result?.submission_id) {
+
+                throw new Error(
+                    "Submission confirmation was not returned."
+                );
+
+            }
+
+            // Save the successful submission
+            setSubmission({
+
+                ...result,
+
+                uploadedBy:
+                    profile.full_name ||
+                    profile.email ||
+                    "—",
+
+                dateSubmitted: "—"
+
+            });
+
+            // Continue to the submission details step
+            setCurrentStep(3);
+
+            // Retrieve the saved submission details
+            try {
+
+                const record = await getSubmission(
+                    result.submission_id
+                );
+
+                setSubmission(prev => ({
+
+                    ...prev,
+
+                    status:
+                        record.status ??
+                        prev.status,
+
+                    needs_approvers:
+                        (record.status ?? prev.status) === "submitted",
+
+                    proposed_name:
+                        record.proposed_name ??
+                        prev.proposed_name,
+
+                    proposed_version:
+                        record.proposed_version ??
+                        prev.proposed_version,
+
+                    uploadedBy:
+                        record.submitter?.full_name ||
+                        prev.uploadedBy,
+
+                    dateSubmitted:
+                        record.created_at
+                            ? new Date(
+                                record.created_at
+                            ).toLocaleDateString(
+                                "en-CA",
+                                {
+                                    year: "numeric",
+                                    month: "long",
+                                    day: "numeric"
+                                }
+                            )
+                            : "—"
+
+                }));
+
+            } catch (error) {
+
+                // Do not repeat a successful submission
+                // if retrieving its details fails
+                console.error(
+                    "Submission saved, but details could not be loaded:",
+                    error
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error(
+                "Document submission failed:",
+                error
+            );
+
+            setSubmissionError(
+                "Unable to confirm submission. Check Manage Documents before retrying to avoid a duplicate submission."
+            );
+
+        } finally {
+
+            submittingRef.current = false;
+
+            setIsSubmitting(false);
+
+        }
 
     }
 
@@ -527,6 +710,7 @@ export default function UploadPage() {
                 {/* Step content */}
                 <div className="upload-page__content">
 
+                    {/* Step 1: Upload document */}
                     {currentStep === 1 && (
 
                         <UploadStep
@@ -538,61 +722,112 @@ export default function UploadPage() {
 
                     )}
 
+                    {/* Step 2: Review document details */}
                     {currentStep === 2 && file && (
 
                         <>
 
+                            {/* Loading document options */}
                             {optionsLoading && (
 
                                 <div
                                     className="upload-page__options-message"
                                     role="status"
                                 >
+
                                     Loading document options...
+
                                 </div>
 
                             )}
 
+                            {/* Document options error */}
                             {!optionsLoading &&
                                 optionsError && (
 
                                 <div className="upload-page__options-error">
 
                                     <p role="alert">
+
                                         {optionsError}
+
                                     </p>
 
                                     <Button
                                         variant="secondary"
                                         onClick={fetchOptions}
                                     >
+
                                         Try Again
+
                                     </Button>
 
                                 </div>
 
                             )}
 
-                            <ReviewStep
-                                file={file}
-                                form={form}
-                                options={options}
-                                optionsLoading={optionsLoading}
-                                optionsError={optionsError}
-                                onFormChange={handleFormChange}
-                                onBack={() => setCurrentStep(1)}
-                                suggestions={suggestions}
-                                aiStatus={aiStatus}
-                                onApplySuggestions={handleApplySuggestions}
-                                onRetrySuggestions={generateSuggestions}
-                                onSubmit={handleSubmit}
-                                onExtraFieldChange={handleExtraFieldChange}
-                            />
+                            {/* Submission error */}
+                            {submissionError && (
+
+                                <div
+                                    className="upload-page__options-error"
+                                    role="alert"
+                                >
+
+                                    {submissionError}
+
+                                </div>
+
+                            )}
+
+                            {/* Submission loading state */}
+                            {isSubmitting && (
+
+                                <p role="status">
+
+                                    Submitting document...
+
+                                </p>
+
+                            )}
+
+                            {/* AI loading message */}
+                            {aiStatus === "loading" && (
+
+                                <p role="status">
+
+                                    Please wait for AI suggestions before submitting.
+
+                                </p>
+
+                            )}
+
+                            {/* Prevent form interaction during submission */}
+                            <div inert={isSubmitting ? true : undefined}>
+
+                                <ReviewStep
+                                    file={file}
+                                    form={form}
+                                    options={options}
+                                    optionsLoading={optionsLoading}
+                                    optionsError={optionsError}
+                                    onFormChange={handleFormChange}
+                                    onBack={() => setCurrentStep(1)}
+                                    suggestions={suggestions}
+                                    aiStatus={aiStatus}
+                                    onApplySuggestions={handleApplySuggestions}
+                                    onRetrySuggestions={generateSuggestions}
+                                    onSubmit={handleSubmit}
+                                    onExtraFieldChange={handleExtraFieldChange}
+                                />
+
+                            </div>
 
                         </>
 
                     )}
 
+                    {/* Step 3: Submission details */}
                     {currentStep === 3 &&
                         file &&
                         submission && (
