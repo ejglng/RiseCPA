@@ -12,15 +12,12 @@ import StepIndicator from "./components/StepIndicator";
 import UploadStep from "./components/UploadStep";
 import ReviewStep from "./components/ReviewStep";
 import SubmissionStep from "./components/SubmissionStep";
-
 import { loadUploadOptions } from "./utils/uploadOptions";
-
 import {
     getRequiredFields,
     validateRequiredFields,
     normalizeRequiredFields
 } from "./utils/requiredFields";
-
 import {
     getMyProfile,
     uploadDraftFile,
@@ -28,9 +25,11 @@ import {
     submitDraft,
     getSubmission
 } from "../../data/dataLayer";
+import { useRouter } from "next/navigation";
 
 export default function UploadPage() {
 
+    const router = useRouter();
     const [file, setFile] = useState(null);
     const [currentStep, setCurrentStep] = useState(1);
 
@@ -678,7 +677,7 @@ export default function UploadPage() {
     // Navigate to home page
     function handleHome() {
 
-        console.log("Navigate to Home");
+        router.push("/HomePageLayout");
 
     }
 
@@ -697,8 +696,13 @@ export default function UploadPage() {
                 {/* Breadcrumb */}
                 <Breadcrumb
                     items={[
-                        { label: "Home", href: "/" },
-                        { label: "Upload Document" }
+                        {
+                            label: "Home",
+                            href: "/HomePageLayout"
+                        },
+                        {
+                            label: "Upload Document"
+                        }
                     ]}
                 />
 
