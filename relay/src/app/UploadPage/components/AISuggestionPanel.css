@@ -1,0 +1,96 @@
+/* AI suggestion panel */
+
+.ai-suggestion-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+    background-color: #F1F6F3;
+    border: 1px solid #BDD5C6;
+    border-radius: 8px;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+
+/* Panel heading */
+
+.ai-suggestion-panel__heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ai-suggestion-panel__icon {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.ai-suggestion-panel__title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #287B58;
+    margin: 0;
+}
+
+.ai-suggestion-panel__description {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #626262;
+    margin: 0;
+}
+
+
+/* Suggested details */
+
+.ai-suggestion-panel__suggestions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ai-suggestion-panel__item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background-color: #FFFFFF;
+    border: 1px solid #D5E3DA;
+    border-radius: 4px;
+}
+
+.ai-suggestion-panel__label {
+    font-size: 14px;
+    color: #626262;
+}
+
+.ai-suggestion-panel__value {
+    font-size: 16px;
+    font-weight: 500;
+    color: #2D322F;
+    overflow-wrap: anywhere;
+    margin: 0;
+}
+
+
+/* Additional information */
+
+.ai-suggestion-panel__note {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #626262;
+    margin: 0;
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+
+    .ai-suggestion-panel {
+        padding: 20px;
+    }
+
+}
