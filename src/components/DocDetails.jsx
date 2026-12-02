@@ -1,5 +1,7 @@
 // Pass .json as prop to DocDetails for details section
 
+import "./DocDetails.css";
+
 export default function DocDetails({
   title,
   fileName,
@@ -15,7 +17,7 @@ export default function DocDetails({
       <p className='doc-details__header'>Document details</p>
 
       {/* x btn */}
-      <button className='doc-details__close-btn'></button>
+      <button className='doc-details__close-btn'>X</button>
 
       <div className='doc-details__overview'>
         <img
@@ -35,7 +37,14 @@ export default function DocDetails({
       </div>
 
       {/* file open btn */}
-      <div className='doc-details__open-btn'></div>
+      <div className='doc-details__open-btn'>
+        <img
+          className='doc-details__open-btn-icon'
+          src='/download.svg'
+          alt=''
+        />
+        <span>Open File</span>
+      </div>
 
       {/* details section - fileDetails.json passed as prop */}
       <div className='doc-details__details'>
