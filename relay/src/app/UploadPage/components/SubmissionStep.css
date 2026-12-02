@@ -1,0 +1,193 @@
+/* Submission step container */
+
+.submission-step {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+}
+
+
+/* Submitted file information */
+
+.submission-step__file {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.submission-step__file-icon {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.submission-step__file-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.submission-step__file-name {
+    font-size: 24px;
+    font-weight: 500;
+    color: #2D322F;
+    overflow-wrap: anywhere;
+    margin: 0;
+}
+
+.submission-step__confirmation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    color: #287B58;
+    margin: 0;
+}
+
+
+/* Submission details */
+
+.submission-step__details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.submission-step__title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #2D322F;
+    margin: 0;
+}
+
+
+/* Document information table */
+
+.submission-step__table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    border: 1px solid #D5D5D5;
+}
+
+.submission-step__table th,
+.submission-step__table td {
+    padding: 16px 20px;
+    border: 1px solid #D5D5D5;
+    text-align: left;
+    vertical-align: middle;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.submission-step__table th {
+    width: 30%;
+    background-color: #F5F6F5;
+    font-weight: 500;
+    color: #2D322F;
+}
+
+.submission-step__table td {
+    background-color: #FFFFFF;
+    color: #626262;
+    white-space: pre-wrap;
+}
+
+
+/* Submission status */
+
+.submission-step__status {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: #FFF3DB;
+    color: #805B10;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+
+/* What happens next */
+
+.submission-step__note {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #626262;
+}
+
+.submission-step__note-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.submission-step__note-heading img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.submission-step__note-heading h3 {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.submission-step__note p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+
+/* Navigation buttons */
+
+.submission-step__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.submission-step__actions button {
+    min-width: 160px;
+    gap: 12px;
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+
+    .submission-step__file-name {
+        font-size: 20px;
+    }
+
+    .submission-step__file-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .submission-step__table th,
+    .submission-step__table td {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .submission-step__table th {
+        width: 35%;
+    }
+
+    .submission-step__actions button {
+        flex: 1;
+    }
+
+}
