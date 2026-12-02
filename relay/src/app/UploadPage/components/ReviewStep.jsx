@@ -5,6 +5,7 @@ import Input from "../../../components/Input/Input";
 
 import UploadSelectField from "./UploadSelectField";
 import AISuggestionPanel from "./AISuggestionPanel";
+import NamingPreview from "./NamingPreview";
 
 import getFileIcon from "../utils/getFileIcon";
 
@@ -63,6 +64,16 @@ export default function ReviewStep({
         form.description.trim() &&
         isPeriodValid
     );
+
+    // Reset the naming preview when document details change
+    const previewKey = JSON.stringify([
+        form.documentName,
+        form.department,
+        form.category,
+        form.folder,
+        form.period,
+        form.description
+    ]);
 
     return (
         <div className="review-step">
@@ -205,6 +216,13 @@ export default function ReviewStep({
                 />
 
             </div>
+
+            {/* Document naming preview */}
+            <NamingPreview
+                key={previewKey}
+                form={form}
+                isFormValid={isFormValid}
+            />
 
             {/* What happens next */}
             <div className="review-step__note">

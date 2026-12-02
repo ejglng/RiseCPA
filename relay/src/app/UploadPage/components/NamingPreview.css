@@ -1,0 +1,148 @@
+.naming-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    width: 100%;
+    padding: 24px;
+
+    background-color: #F1F6F3;
+    border: 1px solid #BDD5C6;
+    border-radius: 4px;
+
+    box-sizing: border-box;
+}
+
+
+/* Panel heading */
+
+.naming-preview__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.naming-preview__title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #287B58;
+    margin: 0;
+}
+
+.naming-preview__description {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #626262;
+    margin: 0;
+}
+
+
+/* Loading and default messages */
+
+.naming-preview__message {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #626262;
+    margin: 0;
+}
+
+
+/* Error state */
+
+.naming-preview__error {
+    padding: 12px;
+
+    background-color: #FDF0F0;
+    border-radius: 4px;
+
+    color: #C62828;
+    font-size: 14px;
+    line-height: 1.5;
+
+    margin: 0;
+}
+
+
+/* Preview result */
+
+.naming-preview__result {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    padding: 16px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #D5E3DA;
+    border-radius: 4px;
+}
+
+
+/* Proposed document name */
+
+.naming-preview__name {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.naming-preview__label {
+    font-size: 13px;
+    color: #626262;
+}
+
+.naming-preview__filename {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    color: #2D322F;
+
+    overflow-wrap: anywhere;
+    margin: 0;
+}
+
+
+/* Document details */
+
+.naming-preview__details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding-top: 16px;
+    border-top: 1px solid #D5E3DA;
+}
+
+.naming-preview__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    font-size: 14px;
+    color: #626262;
+}
+
+.naming-preview__row strong {
+    font-weight: 500;
+    color: #2D322F;
+}
+
+
+/* Helper text */
+
+.naming-preview__note {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #626262;
+    margin: 0;
+}
+
+
+/* Actions */
+
+.naming-preview__actions {
+    display: flex;
+    justify-content: flex-start;
+}
