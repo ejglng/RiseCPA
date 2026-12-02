@@ -7,7 +7,7 @@ import "./upload.css";
 import AppLayout from "../../components/AppLayout/AppLayout";
 import Breadcrumb from "../../components/Breadcrumb/Breadcrumb";
 import StepIndicator from "./components/StepIndicator";
-import FileUpload from "./components/FileUpload";
+import UploadStep from "./components/UploadStep";
 
 export default function UploadPage() {
 
@@ -48,9 +48,11 @@ export default function UploadPage() {
                 {/* Step content */}
                 <div className="upload-page__content">
 
-                    <FileUpload
+                    <UploadStep
                         file={file}
                         onFileChange={setFile}
+                        onContinue={() => console.log("Continue")}
+                        onCancel={() => setFile(null)}
                     />
 
                 </div>
