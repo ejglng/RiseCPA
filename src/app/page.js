@@ -1,7 +1,7 @@
 import Image from "next/image";
 import styles from "./page.module.css";
 
-import PendingTile from "../components/PendingTile";
+import PendingTile from "../components/PendingTile/PendingTile";
 
 export default function Home() {
   return (
