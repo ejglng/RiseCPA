@@ -2,16 +2,13 @@ import "./ReviewStep.css";
 
 import Button from "../../../components/Button/Button";
 import Input from "../../../components/Input/Input";
-
 import UploadSelectField from "./UploadSelectField";
 import AISuggestionPanel from "./AISuggestionPanel";
 import NamingPreview from "./NamingPreview";
-
 import getFileIcon from "../utils/getFileIcon";
-
 import RequiredFields from "./RequiredFields";
-
 import { getRequiredFields, validateRequiredFields } from "../utils/requiredFields";
+import ApprovalRoute from "./ApprovalRoute";
 
 export default function ReviewStep({
     file,
@@ -245,6 +242,13 @@ export default function ReviewStep({
                 key={previewKey}
                 form={form}
                 isFormValid={isFormValid}
+            />
+
+            <ApprovalRoute
+                key={`${form.department}-${form.category}`}
+                department={form.department}
+                category={form.category}
+                publishingRules={options.publishingRules}
             />
 
             {/* What happens next */}

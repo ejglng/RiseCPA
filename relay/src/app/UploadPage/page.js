@@ -650,6 +650,31 @@ export default function UploadPage() {
 
     }
 
+    // Update the submission after assigning approvers
+    function handleApprovalUpdate(result) {
+
+        setSubmission(prev => {
+
+            if (!prev) return prev;
+
+            return {
+
+                ...prev,
+
+                status:
+                    result.status ??
+                    prev.status,
+
+                needs_approvers:
+                    result.needs_approvers ??
+                    prev.needs_approvers
+
+            };
+
+        });
+
+    }
+
     // Navigate to home page
     function handleHome() {
 
@@ -839,6 +864,7 @@ export default function UploadPage() {
                             submission={submission}
                             onHome={handleHome}
                             onManageDocuments={handleManageDocuments}
+                            onApprovalUpdate={handleApprovalUpdate}
                         />
 
                     )}

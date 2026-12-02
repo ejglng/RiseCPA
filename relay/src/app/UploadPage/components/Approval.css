@@ -1,0 +1,215 @@
+/* Approval panel */
+
+.approval-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    width: 100%;
+    padding: 24px;
+
+    background-color: #F1F6F3;
+    border: 1px solid #BDD5C6;
+    border-radius: 4px;
+
+    box-sizing: border-box;
+}
+
+
+/* Panel heading */
+
+.approval-panel__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.approval-panel__title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #287B58;
+
+    margin: 0;
+}
+
+.approval-panel__description,
+.approval-panel__message {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #626262;
+
+    margin: 0;
+}
+
+.approval-panel__helper {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #626262;
+
+    margin: 0;
+}
+
+
+/* Approval summary */
+
+.approval-panel__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+    padding: 12px 0;
+
+    border-bottom: 1px solid #D5E3DA;
+
+    font-size: 14px;
+    color: #626262;
+}
+
+.approval-panel__summary strong {
+    color: #287B58;
+    font-size: 16px;
+}
+
+
+/* Approver information */
+
+.approval-panel__person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 16px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #D5E3DA;
+    border-radius: 4px;
+}
+
+.approval-panel__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    background-color: #98BFD6;
+    color: #173B49;
+
+    border-radius: 50%;
+    font-size: 16px;
+}
+
+.approval-panel__person-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    min-width: 0;
+}
+
+.approval-panel__person-info strong {
+    font-size: 15px;
+    font-weight: 500;
+    color: #2D322F;
+
+    overflow-wrap: anywhere;
+}
+
+.approval-panel__person-info span {
+    font-size: 13px;
+    color: #626262;
+}
+
+
+/* Approver list */
+
+.approval-panel__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.approval-panel__list h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #2D322F;
+
+    margin: 0;
+}
+
+
+/* Partner selection */
+
+.approval-panel__option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-height: 44px;
+    padding: 12px 16px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #D5E3DA;
+    border-radius: 4px;
+
+    font-size: 14px;
+    color: #2D322F;
+
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.approval-panel__option input {
+    width: 18px;
+    height: 18px;
+
+    accent-color: #287B58;
+
+    margin: 0;
+}
+
+
+/* Warning and error messages */
+
+.approval-panel__warning {
+    padding: 12px;
+
+    background-color: #FFF3DB;
+    color: #805B10;
+
+    border-radius: 4px;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    margin: 0;
+}
+
+.approval-panel__error {
+    padding: 12px;
+
+    background-color: #FDF0F0;
+    color: #C62828;
+
+    border-radius: 4px;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    margin: 0;
+}
+
+
+/* Panel actions */
+
+.approval-panel__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}

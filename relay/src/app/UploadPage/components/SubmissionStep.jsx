@@ -1,8 +1,8 @@
 import "./SubmissionStep.css";
 
 import Button from "../../../components/Button/Button";
-
 import getFileIcon from "../utils/getFileIcon";
+import ApprovalSelection from "./ApprovalSelection";
 
 export default function SubmissionStep({
     file,
@@ -10,7 +10,8 @@ export default function SubmissionStep({
     options,
     submission,
     onHome,
-    onManageDocuments
+    onManageDocuments,
+    onApprovalUpdate
 }) {
 
     const {
@@ -153,6 +154,19 @@ export default function SubmissionStep({
                 </table>
 
             </div>
+
+            {submission.needs_approvers &&
+                submission.status === "submitted" && (
+
+                    <ApprovalSelection
+                        submissionId={submission.submission_id}
+                        department={form.department}
+                        category={form.category}
+                        publishingRules={options.publishingRules}
+                        onUpdate={onApprovalUpdate}
+                    />
+
+            )}
 
             {/* What happens next */}
             <div className="submission-step__note">
