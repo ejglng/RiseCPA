@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import "./FileUpload.css";
 
 import Button from "../../../components/Button/Button";
+import getFileIcon from "../utils/getFileIcon";
 
 export default function FileUpload({
     file,
@@ -11,6 +12,7 @@ export default function FileUpload({
 }) {
 
     const fileInputRef = useRef(null);
+    const [isDragging, setIsDragging] = useState(false);
 
     function handleBrowse() {
         fileInputRef.current.click();
@@ -28,6 +30,28 @@ export default function FileUpload({
 
     function handleRemove() {
         onFileChange(null);
+    }
+
+    function handleDragOver(event) {
+        event.preventDefault();
+        setIsDragging(true);
+    }
+
+    function handleDragLeave(event) {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+            setIsDragging(false);
+        }
+    }
+
+    function handleDrop(event) {
+        event.preventDefault();
+        setIsDragging(false);
+
+        const droppedFile = event.dataTransfer.files[0];
+
+        if (droppedFile) {
+            onFileChange(droppedFile);
+        }
     }
 
     return (
@@ -52,7 +76,7 @@ export default function FileUpload({
 
                         <img
                             className="file-upload__file-icon"
-                            src="/icons/Document.svg"
+                            src={getFileIcon(file.name)}
                             alt=""
                         />
 
@@ -93,7 +117,14 @@ export default function FileUpload({
 
                 /* Default upload state */
 
-                <div className="file-upload__empty">
+                <div
+                    className={`file-upload__empty ${
+                        isDragging ? "file-upload__empty--dragging" : ""
+                    }`}
+                    onDragOver={handleDragOver}
+                    onDragLeave={handleDragLeave}
+                    onDrop={handleDrop}
+                >
 
                     <img
                         className="file-upload__icon"
@@ -102,11 +133,15 @@ export default function FileUpload({
                     />
 
                     <h2 className="file-upload__title">
-                        Drag & Drop Your File Here
+                        {isDragging
+                            ? "Drop Your File Here"
+                            : "Drag & Drop Your File Here"}
                     </h2>
 
                     <p className="file-upload__description">
-                        or browse files from your device
+                        {isDragging
+                            ? "Release to select your file"
+                            : "or browse files from your device"}
                     </p>
 
                     <Button

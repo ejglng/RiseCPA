@@ -149,3 +149,18 @@
     outline: 2px solid #287B58;
     outline-offset: 4px;
 }
+
+/* Dragging state */
+
+.file-upload__empty--dragging {
+    background-color: #EAF3EE;
+    border-color: #005D40;
+}
+
+.file-upload__empty--dragging .file-upload__title {
+    color: #287B58;
+}
+
+.file-upload__empty {
+    transition: background-color 0.2s, border-color 0.2s;
+}
