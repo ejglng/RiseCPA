@@ -1,0 +1,144 @@
+/* Upload step container */
+
+.upload-step {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+}
+
+
+/* Main content layout */
+
+.upload-step__body {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+    align-items: start;
+    gap: 32px;
+}
+
+
+/* Document guidelines */
+
+.upload-step__guidelines {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 0;
+}
+
+.upload-step__guidelines-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.upload-step__guidelines-heading img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.upload-step__guidelines-heading h2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #2D322F;
+    margin: 0;
+}
+
+.upload-step__guidelines-description {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #626262;
+    margin: 0;
+}
+
+
+/* Guidelines links */
+
+.upload-step__guidelines-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 12px 0 0 24px;
+}
+
+.upload-step__guidelines-links a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+
+/* What happens next */
+
+.upload-step__note {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #626262;
+}
+
+.upload-step__note-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.upload-step__note-heading img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.upload-step__note-heading h3 {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.upload-step__note p {
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 760px;
+    margin: 0;
+}
+
+
+/* Navigation buttons */
+
+.upload-step__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.upload-step__actions button {
+    min-width: 120px;
+    gap: 12px;
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+
+    .upload-step__body {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .upload-step__guidelines {
+        padding: 0;
+    }
+
+    .upload-step__guidelines-links {
+        padding-left: 0;
+        gap: 16px;
+    }
+
+}
