@@ -1,0 +1,51 @@
+// Pass .json as prop to DocDetails for details section
+
+export default function DocDetails({
+  title,
+  fileName,
+  fileIcon,
+  versionTag,
+  categoryTag,
+  desc,
+  details,
+}) {
+  return (
+    <div className='doc-details'>
+      {/* header */}
+      <p className='doc-details__header'>Document details</p>
+
+      {/* x btn */}
+      <button className='doc-details__close-btn'></button>
+
+      <div className='doc-details__overview'>
+        <img className='file-icon'></img>
+
+        <p className='doc-details__title'></p>
+        <p className='doc-details__file-name'></p>
+
+        <div className='doc-details__tag'>
+          <div className='doc-details__version-tag'></div>
+          <div className='doc-details__category-tag'></div>
+        </div>
+
+        <p className='doc-details__desc'></p>
+      </div>
+
+      {/* file open btn */}
+      <div className='doc-details__open-btn'></div>
+
+      {/* details section - fileDetails.json passed as prop */}
+      <div className='doc-details__details'>
+        {{ details }.map(({ label, value }) => (
+          <div
+            className='doc-details__category-row'
+            key={label}
+          >
+            <span className='doc-details__category-label'>{label}</span>
+            <span className='doc-details__category-value'>{value}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
