@@ -7,7 +7,7 @@ export default function DocDetails({
   versionTag,
   categoryTag,
   desc,
-  details,
+  details = [],
 }) {
   return (
     <div className='doc-details'>
@@ -18,17 +18,20 @@ export default function DocDetails({
       <button className='doc-details__close-btn'></button>
 
       <div className='doc-details__overview'>
-        <img className='file-icon'></img>
+        <img
+          className='file-icon'
+          src={fileIcon}
+        ></img>
 
-        <p className='doc-details__title'></p>
-        <p className='doc-details__file-name'></p>
+        <p className='doc-details__title'>{title}</p>
+        <p className='doc-details__file-name'>{fileName}</p>
 
         <div className='doc-details__tag'>
-          <div className='doc-details__version-tag'></div>
-          <div className='doc-details__category-tag'></div>
+          <div className='doc-details__version-tag'>{versionTag}</div>
+          <div className='doc-details__category-tag'>{categoryTag}</div>
         </div>
 
-        <p className='doc-details__desc'></p>
+        <p className='doc-details__desc'>{desc}</p>
       </div>
 
       {/* file open btn */}
@@ -36,13 +39,13 @@ export default function DocDetails({
 
       {/* details section - fileDetails.json passed as prop */}
       <div className='doc-details__details'>
-        {{ details }.map(({ label, value }) => (
+        {details.map(({ label, value }) => (
           <div
-            className='doc-details__category-row'
+            className='doc-details__details-row'
             key={label}
           >
-            <span className='doc-details__category-label'>{label}</span>
-            <span className='doc-details__category-value'>{value}</span>
+            <span className='doc-details__details-label'>{label}</span>
+            <span className='doc-details__details-value'>{value}</span>
           </div>
         ))}
       </div>
