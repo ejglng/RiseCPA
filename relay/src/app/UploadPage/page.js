@@ -16,6 +16,9 @@ export default function UploadPage() {
     const [file, setFile] = useState(null);
     const [currentStep, setCurrentStep] = useState(1);
 
+    const [suggestions, setSuggestions] = useState(null);
+    const [aiStatus, setAiStatus] = useState("loading");
+
     const [form, setForm] = useState({
         documentName: "",
         department: "",
@@ -37,6 +40,9 @@ export default function UploadPage() {
             description: ""
         });
 
+        setSuggestions(null);
+        setAiStatus("loading");
+
     }
 
     // Update individual form fields
@@ -56,6 +62,8 @@ export default function UploadPage() {
 
         setCurrentStep(2);
 
+        generateSuggestions();
+
     }
 
     // Cancel the current upload
@@ -63,6 +71,35 @@ export default function UploadPage() {
 
         handleFileChange(null);
         setCurrentStep(1);
+
+    }
+
+    // Temporary AI suggestions for frontend testing
+    function generateSuggestions() {
+
+        setAiStatus("loading");
+
+        setSuggestions({
+            documentName: "Employee Handbook",
+            department: "hr",
+            departmentLabel: "Human Resources",
+            category: "policies",
+            categoryLabel: "Policies"
+        });
+
+        setAiStatus("success");
+
+    }
+
+    // Apply suggestions to the document form
+    function handleApplySuggestions(suggestions) {
+
+        setForm(prev => ({
+            ...prev,
+            documentName: suggestions.documentName,
+            department: suggestions.department,
+            category: suggestions.category
+        }));
 
     }
 
@@ -121,6 +158,10 @@ export default function UploadPage() {
                             form={form}
                             onFormChange={handleFormChange}
                             onBack={() => setCurrentStep(1)}
+                            suggestions={suggestions}
+                            aiStatus={aiStatus}
+                            onApplySuggestions={handleApplySuggestions}
+                            onRetrySuggestions={generateSuggestions}
                         />
 
                     )}

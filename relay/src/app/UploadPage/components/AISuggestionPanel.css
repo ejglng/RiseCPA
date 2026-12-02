@@ -94,3 +94,71 @@
     }
 
 }
+
+/* AI status messages */
+
+.ai-suggestion-panel__state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 160px;
+    padding: 24px 16px;
+    text-align: center;
+}
+
+.ai-suggestion-panel__state h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #2D322F;
+    margin: 0;
+}
+
+.ai-suggestion-panel__state p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #626262;
+    margin: 0;
+}
+
+
+/* Error state */
+
+.ai-suggestion-panel__state--error {
+    background-color: #FDF0F0;
+    border-radius: 4px;
+    min-height: auto;
+}
+
+.ai-suggestion-panel__state--error h3 {
+    color: #C62828;
+}
+
+
+/* Loading spinner */
+
+.ai-suggestion-panel__spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #D5E3DA;
+    border-top-color: #287B58;
+    border-radius: 50%;
+    animation: ai-spinner 0.8s linear infinite;
+}
+
+@keyframes ai-spinner {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ai-suggestion-panel__spinner {
+        animation: none;
+    }
+}
