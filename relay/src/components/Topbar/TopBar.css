@@ -32,17 +32,26 @@
     gap: 8px;
 }
 
+
+/* User avatar */
+
 .topbar__avatar {
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 32px;
     height: 32px;
+
     border-radius: 50%;
     border: none;
+
     background-color: #98BFD6;
     color: #173B49;
+
     font-size: 14px;
+    font-family: inherit;
+
     cursor: pointer;
     margin-left: 10px;
 }
@@ -51,6 +60,229 @@
     background-color: #B5D5E7;
 }
 
+.topbar__avatar:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 3px;
+}
+
+
+/* Notification panel */
+
 .topbar__notification {
     position: relative;
+}
+
+
+/* User account */
+
+.topbar__account {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+
+/* Account dropdown */
+
+.topbar__account-dropdown {
+    position: absolute;
+    top: calc(100% + 16px);
+    right: 0;
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 280px;
+    max-width: calc(100vw - 32px);
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #D5D5D5;
+    border-radius: 6px;
+
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+
+    box-sizing: border-box;
+}
+
+
+/* Account information */
+
+.topbar__account-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 20px 16px;
+}
+
+.topbar__account-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.topbar__account-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    background-color: #98BFD6;
+    color: #173B49;
+
+    border-radius: 50%;
+
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.topbar__account-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    min-width: 0;
+}
+
+.topbar__account-name {
+    color: #2D322F;
+
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    margin: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.topbar__account-email {
+    color: #626262;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    margin: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.topbar__account-role {
+    color: #287B58;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    margin: 4px 0 0;
+}
+
+.topbar__account-firm {
+    color: #626262;
+
+    font-size: 13px;
+
+    margin: 0;
+}
+
+.topbar__account-message {
+    color: #626262;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    margin: 0;
+}
+
+
+/* Account section divider */
+
+.topbar__account-divider {
+    width: 100%;
+    height: 1px;
+    background-color: #E5E5E5;
+}
+
+
+/* Account actions */
+
+.topbar__account-actions {
+    display: flex;
+    flex-direction: column;
+
+    padding: 6px;
+}
+
+.topbar__account-item {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 44px;
+
+    padding: 12px 10px;
+
+    background-color: transparent;
+
+    border: none;
+    border-radius: 4px;
+
+    color: #2D322F;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.topbar__account-item:hover {
+    background-color: #F1F6F3;
+}
+
+.topbar__account-item:focus-visible {
+    outline: 2px solid #287B58;
+    outline-offset: -2px;
+}
+
+
+/* Action variants */
+
+.topbar__account-item--primary {
+    color: #287B58;
+    font-weight: 500;
+}
+
+.topbar__account-item--danger {
+    color: #C62828;
+}
+
+.topbar__account-item--danger:hover {
+    background-color: #FDF0F0;
+}
+
+.topbar__account-item:disabled {
+    color: #929292;
+    cursor: not-allowed;
+    background-color: transparent;
+}
+
+
+/* Logout error */
+
+.topbar__account-error {
+    padding: 8px 10px;
+
+    color: #C62828;
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    margin: 0;
 }
