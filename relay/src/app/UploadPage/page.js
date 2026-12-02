@@ -12,6 +12,8 @@ import UploadStep from "./components/UploadStep";
 import ReviewStep from "./components/ReviewStep";
 import SubmissionStep from "./components/SubmissionStep";
 
+import { mockSuggestions } from "./utils/mockSuggestions";
+
 export default function UploadPage() {
 
     const [file, setFile] = useState(null);
@@ -73,7 +75,9 @@ export default function UploadPage() {
 
         setCurrentStep(2);
 
-        generateSuggestions();
+        if (!suggestions) {
+            generateSuggestions();
+        }
 
     }
 
@@ -85,37 +89,56 @@ export default function UploadPage() {
 
     }
 
-    // Temporary AI suggestions for frontend testing
+    // Temporary AI response for frontend testing
     function generateSuggestions() {
+
+        if (!file) return;
 
         setAiStatus("loading");
 
-        setSuggestions({
-            documentName: "Employee Handbook",
-            department: "hr",
-            departmentLabel: "Human Resources",
-            category: "policies",
-            categoryLabel: "Policies"
-        });
+        setSuggestions(mockSuggestions);
 
         setAiStatus("success");
 
     }
 
-    // Apply suggestions to the document form
-    function handleApplySuggestions(suggestions) {
+    // Apply AI suggestions to the document form
+    function handleApplySuggestions(metadata) {
 
-        setForm(prev => ({
-            ...prev,
-            documentName: suggestions.documentName,
-            department: suggestions.department,
-            category: suggestions.category,
+        if (!metadata) return;
 
-            // Reset folder if AI changes the department
-            folder: prev.department !== suggestions.department
-                ? ""
-                : prev.folder
-        }));
+        setForm(prev => {
+
+            const nextDepartment =
+                metadata.department_id?.value ?? prev.department;
+
+            const departmentChanged =
+                nextDepartment !== prev.department;
+
+            return {
+                ...prev,
+
+                documentName:
+                    metadata.title?.value ?? prev.documentName,
+
+                department:
+                    nextDepartment,
+
+                category:
+                    metadata.category?.value ?? prev.category,
+
+                folder:
+                    metadata.folder_id?.value ??
+                    (departmentChanged ? "" : prev.folder),
+
+                description:
+                    metadata.description?.value ?? prev.description,
+
+                period:
+                    metadata.period?.value ?? prev.period
+            };
+
+        });
 
     }
 

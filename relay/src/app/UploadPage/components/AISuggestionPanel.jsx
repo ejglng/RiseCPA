@@ -2,12 +2,78 @@ import "./AISuggestionPanel.css";
 
 import Button from "../../../components/Button/Button";
 
+import {
+    departmentOptions,
+    categoryOptions,
+    folderOptions
+} from "../utils/uploadOptions";
+
 export default function AISuggestionPanel({
     suggestions,
     status = "loading",
     onApply,
     onRetry
 }) {
+
+    // Convert option values into readable labels
+    function getLabel(options, value) {
+
+        return options.find(
+            option => option.value === value
+        )?.label || value;
+
+    }
+
+    // Convert viewing permission values into labels
+    const viewingLabels = {
+        all_staff: "All Staff",
+        managers_partners: "Managers and Partners",
+        partners_only: "Partners Only"
+    };
+
+    // Read the AI response
+    const metadata = suggestions?.suggestions;
+
+    // Prepare suggestion items for display
+    const items = metadata ? [
+        {
+            label: "Suggested Document Name",
+            data: metadata.title
+        },
+        {
+            label: "Suggested Department",
+            data: metadata.department_id,
+            options: departmentOptions
+        },
+        {
+            label: "Suggested Category",
+            data: metadata.category,
+            options: categoryOptions
+        },
+        {
+            label: "Suggested Folder",
+            data: metadata.folder_id,
+            options: folderOptions
+        },
+        {
+            label: "Suggested Period",
+            data: metadata.period
+        },
+        {
+            label: "Suggested Description",
+            data: metadata.description
+        },
+        {
+            label: "Suggested Viewing Permission",
+            data: metadata.suggested_viewing_tag,
+            viewingPermission: true
+        }
+    ] : [];
+
+    const hasSuggestions = items.some(
+        item => !item.viewingPermission &&
+            item.data?.value != null
+    );
 
     return (
         <aside className="ai-suggestion-panel">
@@ -30,7 +96,10 @@ export default function AISuggestionPanel({
             {/* Loading state */}
             {status === "loading" && (
 
-                <div className="ai-suggestion-panel__state">
+                <div
+                    className="ai-suggestion-panel__state"
+                    role="status"
+                >
 
                     <div className="ai-suggestion-panel__spinner" />
 
@@ -45,66 +114,149 @@ export default function AISuggestionPanel({
             )}
 
             {/* Success state */}
-            {status === "success" && suggestions && (
+            {status === "success" && metadata && (
 
                 <>
+
                     <p className="ai-suggestion-panel__description">
-                        Here are some suggested details for your document.
+                        Review the suggested details for your document.
                     </p>
 
+                    {/* Document analysis information */}
+                    {suggestions.read_content ? (
+
+                        <p className="ai-suggestion-panel__analysis">
+
+                            ✓ Document content analyzed
+
+                        </p>
+
+                    ) : (
+
+                        <div className="ai-suggestion-panel__warning">
+
+                            <strong>
+                                Limited document analysis
+                            </strong>
+
+                            <p>
+                                Suggestions are based on the file name
+                                and description only.
+                            </p>
+
+                        </div>
+
+                    )}
+
+                    {/* Suggested document details */}
                     <div className="ai-suggestion-panel__suggestions">
 
-                        <div className="ai-suggestion-panel__item">
+                        {items.map(item => {
 
-                            <span className="ai-suggestion-panel__label">
-                                Suggested Document Name
-                            </span>
+                            const value = item.data?.value;
+                            const low = item.data?.low;
 
-                            <p className="ai-suggestion-panel__value">
-                                {suggestions.documentName}
-                            </p>
+                            const confidence = Math.round(
+                                (item.data?.confidence || 0) * 100
+                            );
 
-                        </div>
+                            let displayValue = value;
 
-                        <div className="ai-suggestion-panel__item">
+                            if (item.options && value) {
 
-                            <span className="ai-suggestion-panel__label">
-                                Suggested Department
-                            </span>
+                                displayValue = getLabel(
+                                    item.options,
+                                    value
+                                );
 
-                            <p className="ai-suggestion-panel__value">
-                                {suggestions.departmentLabel}
-                            </p>
+                            }
 
-                        </div>
+                            if (item.viewingPermission && value) {
 
-                        <div className="ai-suggestion-panel__item">
+                                displayValue =
+                                    viewingLabels[value] || value;
 
-                            <span className="ai-suggestion-panel__label">
-                                Suggested Category
-                            </span>
+                            }
 
-                            <p className="ai-suggestion-panel__value">
-                                {suggestions.categoryLabel}
-                            </p>
+                            return (
 
-                        </div>
+                                <div
+                                    key={item.label}
+                                    className="ai-suggestion-panel__item"
+                                >
+
+                                    <div className="ai-suggestion-panel__item-heading">
+
+                                        <span className="ai-suggestion-panel__label">
+                                            {item.label}
+                                        </span>
+
+                                        {low && value != null && (
+
+                                            <span className="ai-suggestion-panel__low">
+                                                Low confidence
+                                            </span>
+
+                                        )}
+
+                                    </div>
+
+                                    <p className="ai-suggestion-panel__value">
+                                        {displayValue || "No suggestion"}
+                                    </p>
+
+                                    {value != null && (
+
+                                        <div className="ai-suggestion-panel__confidence">
+
+                                            <div className="ai-suggestion-panel__confidence-track">
+
+                                                <div
+                                                    className={`ai-suggestion-panel__confidence-bar ${
+                                                        low
+                                                            ? "ai-suggestion-panel__confidence-bar--low"
+                                                            : ""
+                                                    }`}
+                                                    style={{
+                                                        width: `${confidence}%`
+                                                    }}
+                                                />
+
+                                            </div>
+
+                                            <span>
+                                                {confidence}%
+                                            </span>
+
+                                        </div>
+
+                                    )}
+
+                                </div>
+
+                            )
+
+                        })}
 
                     </div>
 
+                    {/* Apply suggestions */}
                     <Button
                         variant="primary"
                         width="100%"
                         fontSize="16px"
-                        onClick={() => onApply(suggestions)}
+                        disabled={!hasSuggestions}
+                        onClick={() => onApply(metadata)}
                     >
                         Apply Suggestions
                     </Button>
 
                     <p className="ai-suggestion-panel__note">
-                        You can edit the suggested information
-                        before submitting.
+                        Please review all AI suggestions before
+                        submitting your document.
+                        Viewing permissions must be confirmed separately.
                     </p>
+
                 </>
 
             )}
@@ -113,6 +265,7 @@ export default function AISuggestionPanel({
             {status === "error" && (
 
                 <>
+
                     <div className="ai-suggestion-panel__state
                                     ai-suggestion-panel__state--error">
 
@@ -132,6 +285,7 @@ export default function AISuggestionPanel({
                     >
                         Try Again
                     </Button>
+
                 </>
 
             )}

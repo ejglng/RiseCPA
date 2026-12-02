@@ -162,3 +162,78 @@
         animation: none;
     }
 }
+
+/* Document analysis information */
+
+.ai-suggestion-panel__analysis {
+    font-size: 14px;
+    color: #287B58;
+    margin: 0;
+}
+
+.ai-suggestion-panel__warning {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    background-color: #FFF3DB;
+    color: #805B10;
+    border-radius: 4px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.ai-suggestion-panel__warning p {
+    margin: 0;
+}
+
+
+/* Suggestion item heading */
+
+.ai-suggestion-panel__item-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+
+/* Low confidence indicator */
+
+.ai-suggestion-panel__low {
+    font-size: 12px;
+    color: #805B10;
+    background-color: #FFF3DB;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+
+/* Confidence indicator */
+
+.ai-suggestion-panel__confidence {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: #626262;
+}
+
+.ai-suggestion-panel__confidence-track {
+    flex: 1;
+    height: 4px;
+    background-color: #E5E9E6;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.ai-suggestion-panel__confidence-bar {
+    height: 100%;
+    background-color: #287B58;
+    border-radius: 4px;
+}
+
+.ai-suggestion-panel__confidence-bar--low {
+    background-color: #C29849;
+}
