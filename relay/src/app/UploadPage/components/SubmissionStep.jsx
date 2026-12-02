@@ -20,9 +20,14 @@ export default function SubmissionStep({
 
     // Convert option values into readable labels
     function getLabel(options, value) {
-        return options.find(option => option.value === value)?.label || "—";
+
+        return options.find(
+            option => option.value === value
+        )?.label || "—";
+
     }
 
+    // Document submission details
     const details = [
         {
             label: "Document Title",
@@ -30,15 +35,28 @@ export default function SubmissionStep({
         },
         {
             label: "Department",
-            value: getLabel(departmentOptions, form.department)
+            value: getLabel(
+                departmentOptions,
+                form.department
+            )
         },
         {
             label: "Category",
-            value: getLabel(categoryOptions, form.category)
+            value: getLabel(
+                categoryOptions,
+                form.category
+            )
         },
         {
             label: "Folder",
-            value: getLabel(folderOptions, form.folder)
+            value: getLabel(
+                folderOptions,
+                form.folder
+            )
+        },
+        {
+            label: "Period",
+            value: form.period
         },
         {
             label: "Description",
@@ -77,8 +95,11 @@ export default function SubmissionStep({
                     </h2>
 
                     <p className="submission-step__confirmation">
+
                         <span aria-hidden="true">✓</span>
+
                         Submission preview
+
                     </p>
 
                 </div>

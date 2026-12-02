@@ -27,7 +27,8 @@ export default function UploadPage() {
         department: "",
         category: "",
         folder: "",
-        description: ""
+        description: "",
+        period: ""
     });
 
     // Update the selected file and reset document details
@@ -40,11 +41,13 @@ export default function UploadPage() {
             department: "",
             category: "",
             folder: "",
-            description: ""
+            description: "",
+            period: ""
         });
 
         setSuggestions(null);
         setAiStatus("loading");
+        setSubmission(null);
 
     }
 
@@ -53,7 +56,12 @@ export default function UploadPage() {
 
         setForm(prev => ({
             ...prev,
-            [field]: value
+            [field]: value,
+
+            // Reset folder when the department changes
+            ...(field === "department" && prev.department !== value
+                ? { folder: "" }
+                : {})
         }));
 
     }
@@ -101,7 +109,12 @@ export default function UploadPage() {
             ...prev,
             documentName: suggestions.documentName,
             department: suggestions.department,
-            category: suggestions.category
+            category: suggestions.category,
+
+            // Reset folder if AI changes the department
+            folder: prev.department !== suggestions.department
+                ? ""
+                : prev.folder
         }));
 
     }
@@ -113,7 +126,10 @@ export default function UploadPage() {
             !file ||
             !form.documentName.trim() ||
             !form.department ||
-            !form.category
+            !form.category ||
+            !form.folder ||
+            !form.description.trim() ||
+            !/^\d{4}(-(0[1-9]|1[0-2]))?$/.test(form.period.trim())
         ) {
             return;
         }
@@ -132,10 +148,12 @@ export default function UploadPage() {
 
     }
 
+    // Navigate to home page
     function handleHome() {
         console.log("Navigate to Home");
     }
 
+    // Navigate to manage documents
     function handleManageDocuments() {
         console.log("Navigate to Manage Documents");
     }
