@@ -1,19 +1,15 @@
 import Image from "next/image";
 import styles from "./page.module.css";
-import DocDetails from "../components/DocDetails";
-import fileDetails from "../components/fileDetails.json";
+
+import ActionTile from "../components/ActionTile";
 
 export default function Home() {
   return (
     <div>
-      <DocDetails
-        title='Employee Handbook'
-        fileName='HR_Policy_EmployeeHandbook_v7_2025-11'
-        fileIcon='/icons/files/pdf.svg'
-        versionTag='v7'
-        categoryTag='Policy'
-        desc='Firm policies, conduct, benefits and time off for every employee.'
-        details={fileDetails}
+      <ActionTile
+        title='All Department'
+        desc='Department files'
+        fileIcon='/department.svg'
       />
     </div>
   );
