@@ -37,42 +37,42 @@ const RECENTLY_ACCESSED = [
   {
     title: "Employee Policy Manual",
     desc: "Description goes here. Two rows maximum.",
-    fileIcon: "/icons/doc-word.png",
+    fileIcon: "/icons/files/docx.svg",
   },
   {
     title: "2026 Operations Budget",
     desc: "Description goes here. Two rows maximum.",
-    fileIcon: "/icons/doc-word.png",
+    fileIcon: "/icons/files/docx.svg",
   },
   {
     title: "2026 Operations Budget",
     desc: "Description goes here. Two rows maximum.",
-    fileIcon: "/icons/doc-word.png",
+    fileIcon: "/icons/files/docx.svg",
   },
   {
     title: "2026 Operations Budget",
     desc: "Description goes here. Two rows maximum.",
-    fileIcon: "/icons/doc-word.png",
+    fileIcon: "/icons/files/docx.svg",
   },
   {
     title: "2026 Operations Budget",
     desc: "Description goes here. Two rows maximum.",
-    fileIcon: "/icons/doc-pdf.png",
+    fileIcon: "/icons/files/pdf.svg",
   },
   {
     title: "2026 Operations Budget",
     desc: "Description goes here. Two rows maximum.",
-    fileIcon: "/icons/doc-pdf.png",
+    fileIcon: "/icons/files/pdf.svg",
   },
   {
     title: "2026 Operations Budget",
     desc: "Description goes here. Two rows maximum.",
-    fileIcon: "/icons/doc-word.png",
+    fileIcon: "/icons/files/docx.svg",
   },
   {
     title: "2026 Operations Budget",
     desc: "Description goes here. Two rows maximum.",
-    fileIcon: "/icons/doc-word.png",
+    fileIcon: "/icons/files/docx.svg",
   },
 ];
 
@@ -80,7 +80,7 @@ const GUIDES_AND_RESOURCES = [
   {
     title: "File Naming Conventions",
     desc: "Description goes here. Two rows maximum.",
-    fileIcon: "/icons/doc-word.png",
+    fileIcon: "/icons/files/docx.svg",
   },
 ];
 
@@ -88,7 +88,7 @@ const COMPANY_POLICIES = [
   {
     title: "Employee Handbook",
     desc: "Description goes here. Two rows maximum.",
-    fileIcon: "/icons/doc-word.png",
+    fileIcon: "/icons/files/docx.svg",
   },
 ];
 
@@ -107,12 +107,12 @@ const DOC_REVIEWS = [
   {
     title: "Employee Policy Manual",
     status: "Pending Review",
-    fileIcon: "/icons/doc-word.png",
+    fileIcon: "/icons/files/docx.svg",
   },
   {
     title: "Expense Form v2",
     status: "Ready to Publish",
-    fileIcon: "/icons/doc-excel.png",
+    fileIcon: "/icons/files/xlsx.svg",
   },
 ];
 
