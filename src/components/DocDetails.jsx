@@ -44,7 +44,7 @@ export default function DocDetails({
             className='doc-details__details-row'
             key={label}
           >
-            <span className='doc-details__details-label'>{label}</span>
+            <span className='doc-details__details-label'>{label}: </span>
             <span className='doc-details__details-value'>{value}</span>
           </div>
         ))}
