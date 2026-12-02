@@ -20,7 +20,8 @@ import {
         suggestions,
         aiStatus,
         onApplySuggestions,
-        onRetrySuggestions
+        onRetrySuggestions,
+        onSubmit
     }) {
         return (
             <div className="review-step">
@@ -153,7 +154,7 @@ import {
                             !form.department ||
                             !form.category
                         }
-                        onClick={() => console.log(form)}
+                        onClick={onSubmit}
                     >
                         Submit
                         <span aria-hidden="true">→</span>

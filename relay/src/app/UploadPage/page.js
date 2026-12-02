@@ -10,6 +10,7 @@ import Breadcrumb from "../../components/Breadcrumb/Breadcrumb";
 import StepIndicator from "./components/StepIndicator";
 import UploadStep from "./components/UploadStep";
 import ReviewStep from "./components/ReviewStep";
+import SubmissionStep from "./components/SubmissionStep";
 
 export default function UploadPage() {
 
@@ -18,6 +19,8 @@ export default function UploadPage() {
 
     const [suggestions, setSuggestions] = useState(null);
     const [aiStatus, setAiStatus] = useState("loading");
+
+    const [submission, setSubmission] = useState(null);
 
     const [form, setForm] = useState({
         documentName: "",
@@ -103,6 +106,40 @@ export default function UploadPage() {
 
     }
 
+    // Simulate document submission for frontend testing
+    function handleSubmit() {
+
+        if (
+            !file ||
+            !form.documentName.trim() ||
+            !form.department ||
+            !form.category
+        ) {
+            return;
+        }
+
+        setSubmission({
+            uploadedBy: "Test User",
+            dateSubmitted: new Date().toLocaleDateString("en-CA", {
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            }),
+            status: "Pending Review (Demo)"
+        });
+
+        setCurrentStep(3);
+
+    }
+
+    function handleHome() {
+        console.log("Navigate to Home");
+    }
+
+    function handleManageDocuments() {
+        console.log("Navigate to Manage Documents");
+    }
+
     return (
         <AppLayout>
 
@@ -120,12 +157,19 @@ export default function UploadPage() {
                 <div className="upload-page__heading">
 
                     <h1 className="upload-page__title">
-                        Upload Document
+
+                        {currentStep === 3
+                            ? "Submission Details"
+                            : "Upload Document"}
+
                     </h1>
 
                     <p className="upload-page__description">
-                        Upload a document and confirm its information
-                        before submitting it for review.
+
+                        {currentStep === 3
+                            ? "Review your document submission details."
+                            : "Upload a document and confirm its information before submitting it for review."}
+
                     </p>
 
                 </div>
@@ -162,6 +206,19 @@ export default function UploadPage() {
                             aiStatus={aiStatus}
                             onApplySuggestions={handleApplySuggestions}
                             onRetrySuggestions={generateSuggestions}
+                            onSubmit={handleSubmit}
+                        />
+
+                    )}
+
+                    {currentStep === 3 && file && submission && (
+
+                        <SubmissionStep
+                            file={file}
+                            form={form}
+                            submission={submission}
+                            onHome={handleHome}
+                            onManageDocuments={handleManageDocuments}
                         />
 
                     )}
