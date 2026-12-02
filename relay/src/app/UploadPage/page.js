@@ -14,6 +14,7 @@ import ReviewStep from "./components/ReviewStep";
 import SubmissionStep from "./components/SubmissionStep";
 
 import { loadUploadOptions } from "./utils/uploadOptions";
+import { getRequiredFields, validateRequiredFields } from "./utils/requiredFields";
 
 import {
     getMyProfile,
@@ -53,9 +54,10 @@ export default function UploadPage() {
         category: "",
         folder: "",
         description: "",
-        period: ""
+        period: "",
+        extraFields: {}
     });
-
+    
     // Load document options
     async function fetchOptions() {
 
@@ -127,7 +129,8 @@ export default function UploadPage() {
             category: "",
             folder: "",
             description: "",
-            period: ""
+            period: "",
+            extraFields: {}
         });
 
         setSuggestions(null);
@@ -137,16 +140,54 @@ export default function UploadPage() {
     }
 
     // Update individual form fields
+    // Update individual form fields
     function handleFormChange(field, value) {
+
+        setForm(prev => {
+
+            const departmentChanged =
+                field === "department" &&
+                prev.department !== value;
+
+            const categoryChanged =
+                field === "category" &&
+                prev.category !== value;
+
+            return {
+                ...prev,
+                [field]: value,
+
+                ...(departmentChanged
+                    ? { folder: "" }
+                    : {}),
+
+                ...(categoryChanged
+                    ? { extraFields: {} }
+                    : departmentChanged
+                        ? {
+                            extraFields: {
+                                ...prev.extraFields,
+                                other_department_ids: []
+                            }
+                        }
+                        : {})
+            };
+
+        });
+
+    }
+
+    // Update additional publishing fields
+    function handleExtraFieldChange(field, value) {
 
         setForm(prev => ({
             ...prev,
-            [field]: value,
 
-            ...(field === "department" &&
-                prev.department !== value
-                ? { folder: "" }
-                : {})
+            extraFields: {
+                ...prev.extraFields,
+                [field]: value
+            }
+
         }));
 
     }
@@ -318,6 +359,16 @@ export default function UploadPage() {
             return {
                 ...prev,
 
+                extraFields:
+                    nextCategory !== prev.category
+                        ? {}
+                        : nextDepartment !== prev.department
+                            ? {
+                                ...prev.extraFields,
+                                other_department_ids: []
+                            }
+                            : prev.extraFields,
+
                 documentName:
                     metadata.title?.value ??
                     prev.documentName,
@@ -351,6 +402,16 @@ export default function UploadPage() {
     // Simulate document submission for frontend testing
     function handleSubmit() {
 
+        const requiredFields = getRequiredFields(
+            form.category,
+            options.publishingRules
+        );
+
+        const validExtraFields = validateRequiredFields(
+            requiredFields,
+            form.extraFields
+        );
+
         const validDepartment =
             options.departmentOptions.some(
                 option => option.value === form.department
@@ -372,6 +433,7 @@ export default function UploadPage() {
             !file ||
             optionsLoading ||
             optionsError ||
+            !validExtraFields ||
             !form.documentName.trim() ||
             !validDepartment ||
             !validCategory ||
@@ -524,6 +586,7 @@ export default function UploadPage() {
                                 onApplySuggestions={handleApplySuggestions}
                                 onRetrySuggestions={generateSuggestions}
                                 onSubmit={handleSubmit}
+                                onExtraFieldChange={handleExtraFieldChange}
                             />
 
                         </>

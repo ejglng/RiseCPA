@@ -9,6 +9,10 @@ import NamingPreview from "./NamingPreview";
 
 import getFileIcon from "../utils/getFileIcon";
 
+import RequiredFields from "./RequiredFields";
+
+import { getRequiredFields, validateRequiredFields } from "../utils/requiredFields";
+
 export default function ReviewStep({
     file,
     form,
@@ -21,6 +25,7 @@ export default function ReviewStep({
     aiStatus,
     onApplySuggestions,
     onRetrySuggestions,
+    onExtraFieldChange,
     onSubmit
 }) {
 
@@ -53,6 +58,16 @@ export default function ReviewStep({
         option => option.value === form.folder
     );
 
+    const requiredFields = getRequiredFields(
+        form.category,
+        options.publishingRules
+    );
+
+    const validExtraFields = validateRequiredFields(
+        requiredFields,
+        form.extraFields
+    );
+
     // Check required document details
     const isFormValid = Boolean(
         !optionsLoading &&
@@ -62,7 +77,8 @@ export default function ReviewStep({
         validCategory &&
         validFolder &&
         form.description.trim() &&
-        isPeriodValid
+        isPeriodValid &&
+        validExtraFields
     );
 
     // Reset the naming preview when document details change
@@ -72,7 +88,8 @@ export default function ReviewStep({
         form.category,
         form.folder,
         form.period,
-        form.description
+        form.description,
+        form.extraFields
     ]);
 
     return (
@@ -202,6 +219,12 @@ export default function ReviewStep({
                                 event.target.value
                             )
                         }
+                    />
+
+                    <RequiredFields
+                        form={form}
+                        options={options}
+                        onChange={onExtraFieldChange}
                     />
 
                 </div>
