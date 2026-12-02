@@ -1,0 +1,40 @@
+/* Review step container */
+
+.review-step {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+}
+
+
+/* Selected file information */
+
+.review-step__file {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.review-step__file-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.review-step__file-name {
+    font-size: 20px;
+    font-weight: 500;
+    color: #2D322F;
+    overflow-wrap: anywhere;
+    margin: 0;
+}
+
+
+/* Navigation buttons */
+
+.review-step__actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
