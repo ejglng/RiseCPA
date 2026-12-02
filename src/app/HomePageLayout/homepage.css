@@ -1,0 +1,206 @@
+.homepage__container {
+  width: 100%;
+  min-height: 94rem;
+  color: #1f2937;
+}
+
+.homepage__content {
+  max-width: 82rem;
+  padding: 1.5rem 2rem;
+}
+
+/* Welcome & Account */
+.homepage__header-section {
+  margin-bottom: 1.2rem;
+}
+
+.homepage__welcome-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 0.8rem 0;
+  line-height: 1.2;
+}
+
+.homepage__account {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.homepage__account-avatar {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #e5e7eb;
+}
+
+.homepage__account-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.homepage__account-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.homepage__account-role {
+  font-size: 0.7rem;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Search & Filter Controls */
+.homepage__search-section {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.6rem;
+}
+
+.homepage__searchbar-wrapper {
+  flex: 1;
+}
+
+.homepage__search-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.homepage__filter-btn,
+.homepage__search-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background-color: #20743e;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.24rem;
+  padding: 0.6rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.homepage__filter-btn:hover,
+.homepage__search-btn:hover {
+  background-color: #175c30;
+}
+
+.homepage__filter-icon {
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+/* Action Tiles (Flexbox) */
+.homepage__actions-section {
+  margin-bottom: 2rem;
+}
+
+.homepage__action-tiles-row {
+  display: flex;
+  align-items: stretch;
+  gap: 1.2rem;
+}
+
+.homepage__action-tiles-row > * {
+  flex: 1;
+}
+
+/* Two-Column Bottom Layout */
+.homepage__content-columns {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.2rem;
+}
+
+.homepage__quick-access-col {
+  flex: 2;
+}
+
+.homepage__pending-col {
+  flex: 1;
+}
+
+.homepage__section-heading {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 1rem 0;
+}
+
+/* Subsections */
+.homepage__subsection {
+  margin-bottom: 1.6rem;
+}
+
+.homepage__subsection-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+
+.homepage__subsection-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #374151;
+  margin: 0;
+}
+
+.homepage__see-all {
+  font-size: 0.8rem;
+  color: #20743e;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.homepage__see-all:hover {
+  text-decoration: underline;
+}
+
+/* Quick Access Grid */
+.homepage__quick-access-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.6rem;
+}
+
+/* Guides & Resources + Company Policies Grid */
+.homepage__bottom-sub-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6rem;
+}
+
+.homepage__sub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+/* Pending Review & Publish */
+.homepage__pending-tiles-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.homepage__pending-tiles-row > * {
+  flex: 1;
+}
+
+.homepage__doc-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
