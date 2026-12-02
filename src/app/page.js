@@ -1,7 +1,7 @@
 import Image from "next/image";
 import styles from "./page.module.css";
 
-import ActionTile from "../components/ActionTile";
+import ActionTile from "../components/ActionTile/ActionTile";
 
 export default function Home() {
   return (
