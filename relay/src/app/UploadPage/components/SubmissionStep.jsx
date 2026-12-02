@@ -4,19 +4,20 @@ import Button from "../../../components/Button/Button";
 
 import getFileIcon from "../utils/getFileIcon";
 
-import {
-    departmentOptions,
-    categoryOptions,
-    folderOptions
-} from "../utils/uploadOptions";
-
 export default function SubmissionStep({
     file,
     form,
+    options,
     submission,
     onHome,
     onManageDocuments
 }) {
+
+    const {
+        departmentOptions,
+        categoryOptions,
+        folderOptions
+    } = options;
 
     // Convert option values into readable labels
     function getLabel(options, value) {
@@ -29,6 +30,7 @@ export default function SubmissionStep({
 
     // Document submission details
     const details = [
+
         {
             label: "Document Title",
             value: form.documentName
@@ -74,6 +76,7 @@ export default function SubmissionStep({
             label: "Current Status",
             value: submission.status
         }
+
     ];
 
     return (

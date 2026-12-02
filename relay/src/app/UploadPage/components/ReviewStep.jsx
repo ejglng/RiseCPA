@@ -8,15 +8,12 @@ import AISuggestionPanel from "./AISuggestionPanel";
 
 import getFileIcon from "../utils/getFileIcon";
 
-import {
-    departmentOptions,
-    categoryOptions,
-    folderOptions
-} from "../utils/uploadOptions";
-
 export default function ReviewStep({
     file,
     form,
+    options,
+    optionsLoading,
+    optionsError,
     onFormChange,
     onBack,
     suggestions,
@@ -26,16 +23,43 @@ export default function ReviewStep({
     onSubmit
 }) {
 
+    // Read document options
+    const {
+        departmentOptions,
+        categoryOptions,
+        folderOptions
+    } = options;
+
+    // Show folders inside the selected department
+    const availableFolders = folderOptions.filter(
+        folder => folder.departmentId === form.department
+    );
+
     // Validate the period format
     const isPeriodValid =
         /^\d{4}(-(0[1-9]|1[0-2]))?$/.test(form.period.trim());
 
+    // Validate selected options
+    const validDepartment = departmentOptions.some(
+        option => option.value === form.department
+    );
+
+    const validCategory = categoryOptions.some(
+        option => option.value === form.category
+    );
+
+    const validFolder = availableFolders.some(
+        option => option.value === form.folder
+    );
+
     // Check required document details
     const isFormValid = Boolean(
+        !optionsLoading &&
+        !optionsError &&
         form.documentName.trim() &&
-        form.department &&
-        form.category &&
-        form.folder &&
+        validDepartment &&
+        validCategory &&
+        validFolder &&
         form.description.trim() &&
         isPeriodValid
     );
@@ -81,7 +105,11 @@ export default function ReviewStep({
                     <UploadSelectField
                         id="department"
                         label="Department"
-                        placeholder="Select department"
+                        placeholder={
+                            optionsLoading
+                                ? "Loading departments..."
+                                : "Select department"
+                        }
                         options={departmentOptions}
                         value={form.department}
                         onChange={event =>
@@ -95,7 +123,11 @@ export default function ReviewStep({
                     <UploadSelectField
                         id="category"
                         label="Category"
-                        placeholder="Select category"
+                        placeholder={
+                            optionsLoading
+                                ? "Loading categories..."
+                                : "Select category"
+                        }
                         options={categoryOptions}
                         value={form.category}
                         onChange={event =>
@@ -109,8 +141,14 @@ export default function ReviewStep({
                     <UploadSelectField
                         id="folder"
                         label="Folder"
-                        placeholder="Select folder"
-                        options={folderOptions}
+                        placeholder={
+                            !form.department
+                                ? "Select department first"
+                                : availableFolders.length === 0
+                                    ? "No folders available"
+                                    : "Select folder"
+                        }
+                        options={availableFolders}
                         value={form.folder}
                         onChange={event =>
                             onFormChange(
@@ -161,6 +199,7 @@ export default function ReviewStep({
                 <AISuggestionPanel
                     suggestions={suggestions}
                     status={aiStatus}
+                    options={options}
                     onApply={onApplySuggestions}
                     onRetry={onRetrySuggestions}
                 />

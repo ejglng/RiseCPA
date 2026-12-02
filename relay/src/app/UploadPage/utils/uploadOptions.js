@@ -1,26 +1,39 @@
-export const departmentOptions = [
-    { value: "accounting", label: "Accounting" },
-    { value: "tax", label: "Tax" },
-    { value: "advisory", label: "Advisory" },
-    { value: "bookkeeping", label: "Bookkeeping" },
-    { value: "marketing", label: "Marketing" },
-    { value: "hr", label: "Human Resources" },
-    { value: "innovation", label: "Innovation" },
-    { value: "operations", label: "Operations" },
-    { value: "us-personal", label: "US Personal" }
-];
+import {
+    getDepartments,
+    getPublishingRules,
+    getFolders
+} from "../../../data/dataLayer";
 
-export const categoryOptions = [
-    { value: "policies", label: "Policies" },
-    { value: "procedures", label: "Procedures" },
-    { value: "templates", label: "Templates" },
-    { value: "forms", label: "Forms" },
-    { value: "guidelines", label: "Guidelines" },
-    { value: "other", label: "Other" }
-];
+// Load document options from the database
+export async function loadUploadOptions() {
 
-export const folderOptions = [
-    { value: "general", label: "General" },
-    { value: "internal", label: "Internal Resources" },
-    { value: "training", label: "Training Materials" }
-];
+    const [departments, rules, folders] = await Promise.all([
+        getDepartments(),
+        getPublishingRules(),
+        getFolders()
+    ]);
+
+    return {
+
+        departmentOptions: departments.map(department => ({
+            value: department.id,
+            label: department.name
+        })),
+
+        categoryOptions: rules.map(rule => ({
+            value: rule.category,
+            label: rule.category
+        })),
+
+        folderOptions: folders.map(folder => ({
+            value: folder.id,
+            label: folder.name,
+            departmentId: folder.department_id,
+            kind: folder.kind
+        })),
+
+        publishingRules: rules
+
+    };
+
+}

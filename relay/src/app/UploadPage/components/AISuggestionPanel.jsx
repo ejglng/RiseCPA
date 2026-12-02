@@ -2,29 +2,30 @@ import "./AISuggestionPanel.css";
 
 import Button from "../../../components/Button/Button";
 
-import {
-    departmentOptions,
-    categoryOptions,
-    folderOptions
-} from "../utils/uploadOptions";
-
 export default function AISuggestionPanel({
     suggestions,
-    status = "loading",
+    status = "idle",
+    options,
     onApply,
     onRetry
 }) {
+
+    const {
+        departmentOptions,
+        categoryOptions,
+        folderOptions
+    } = options;
 
     // Convert option values into readable labels
     function getLabel(options, value) {
 
         return options.find(
             option => option.value === value
-        )?.label || value;
+        )?.label || "Unknown option";
 
     }
 
-    // Convert viewing permission values into labels
+    // Viewing permission labels
     const viewingLabels = {
         all_staff: "All Staff",
         managers_partners: "Managers and Partners",
@@ -34,8 +35,9 @@ export default function AISuggestionPanel({
     // Read the AI response
     const metadata = suggestions?.suggestions;
 
-    // Prepare suggestion items for display
+    // Prepare suggestion items
     const items = metadata ? [
+
         {
             label: "Suggested Document Name",
             data: metadata.title
@@ -68,6 +70,7 @@ export default function AISuggestionPanel({
             data: metadata.suggested_viewing_tag,
             viewingPermission: true
         }
+
     ] : [];
 
     const hasSuggestions = items.some(
@@ -92,6 +95,21 @@ export default function AISuggestionPanel({
                 </h2>
 
             </div>
+
+            {/* Idle state */}
+            {status === "idle" && (
+
+                <div className="ai-suggestion-panel__state">
+
+                    <h3>AI suggestions are not available yet</h3>
+
+                    <p>
+                        You can enter your document details manually.
+                    </p>
+
+                </div>
+
+            )}
 
             {/* Loading state */}
             {status === "loading" && (
@@ -126,9 +144,7 @@ export default function AISuggestionPanel({
                     {suggestions.read_content ? (
 
                         <p className="ai-suggestion-panel__analysis">
-
                             ✓ Document content analyzed
-
                         </p>
 
                     ) : (
@@ -240,7 +256,6 @@ export default function AISuggestionPanel({
 
                     </div>
 
-                    {/* Apply suggestions */}
                     <Button
                         variant="primary"
                         width="100%"

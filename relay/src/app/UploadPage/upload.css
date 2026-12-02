@@ -44,3 +44,35 @@
     width: 100%;
 }
 
+/* Database options loading */
+
+.upload-page__options-message {
+    padding: 16px;
+    margin-bottom: 24px;
+    background-color: #F1F6F3;
+    color: #287B58;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+
+/* Database options error */
+
+.upload-page__options-error {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px;
+    margin-bottom: 24px;
+    background-color: #FDF0F0;
+    border: 1px solid #E8B8B8;
+    border-radius: 4px;
+}
+
+.upload-page__options-error p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #C62828;
+    margin: 0;
+}

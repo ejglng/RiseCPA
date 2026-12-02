@@ -1,18 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import "./upload.css";
 
 import AppLayout from "../../components/AppLayout/AppLayout";
 import Breadcrumb from "../../components/Breadcrumb/Breadcrumb";
+import Button from "../../components/Button/Button";
 
 import StepIndicator from "./components/StepIndicator";
 import UploadStep from "./components/UploadStep";
 import ReviewStep from "./components/ReviewStep";
 import SubmissionStep from "./components/SubmissionStep";
 
-import { mockSuggestions } from "./utils/mockSuggestions";
+import { loadUploadOptions } from "./utils/uploadOptions";
 
 export default function UploadPage() {
 
@@ -20,9 +21,19 @@ export default function UploadPage() {
     const [currentStep, setCurrentStep] = useState(1);
 
     const [suggestions, setSuggestions] = useState(null);
-    const [aiStatus, setAiStatus] = useState("loading");
+    const [aiStatus, setAiStatus] = useState("idle");
 
     const [submission, setSubmission] = useState(null);
+
+    const [options, setOptions] = useState({
+        departmentOptions: [],
+        categoryOptions: [],
+        folderOptions: [],
+        publishingRules: []
+    });
+
+    const [optionsLoading, setOptionsLoading] = useState(true);
+    const [optionsError, setOptionsError] = useState("");
 
     const [form, setForm] = useState({
         documentName: "",
@@ -32,6 +43,51 @@ export default function UploadPage() {
         description: "",
         period: ""
     });
+
+    // Load document options
+    async function fetchOptions() {
+
+        setOptionsLoading(true);
+        setOptionsError("");
+
+        try {
+
+            const data = await loadUploadOptions();
+
+            setOptions(data);
+
+            if (
+                !data.departmentOptions.length ||
+                !data.categoryOptions.length ||
+                !data.folderOptions.length
+            ) {
+                setOptionsError(
+                    "No document options are available. Check your account and firm setup."
+                );
+            }
+
+        } catch (error) {
+
+            console.error("Failed to load upload options:", error);
+
+            setOptionsError(
+                "Unable to load document options. Please try again."
+            );
+
+        } finally {
+
+            setOptionsLoading(false);
+
+        }
+
+    }
+
+    // Load options when the page opens
+    useEffect(() => {
+
+        fetchOptions();
+
+    }, []);
 
     // Update the selected file and reset document details
     function handleFileChange(newFile) {
@@ -48,7 +104,7 @@ export default function UploadPage() {
         });
 
         setSuggestions(null);
-        setAiStatus("loading");
+        setAiStatus("idle");
         setSubmission(null);
 
     }
@@ -60,7 +116,6 @@ export default function UploadPage() {
             ...prev,
             [field]: value,
 
-            // Reset folder when the department changes
             ...(field === "department" && prev.department !== value
                 ? { folder: "" }
                 : {})
@@ -75,10 +130,6 @@ export default function UploadPage() {
 
         setCurrentStep(2);
 
-        if (!suggestions) {
-            generateSuggestions();
-        }
-
     }
 
     // Cancel the current upload
@@ -89,16 +140,11 @@ export default function UploadPage() {
 
     }
 
-    // Temporary AI response for frontend testing
+    // AI integration placeholder
     function generateSuggestions() {
 
-        if (!file) return;
-
-        setAiStatus("loading");
-
-        setSuggestions(mockSuggestions);
-
-        setAiStatus("success");
+        setSuggestions(null);
+        setAiStatus("idle");
 
     }
 
@@ -109,11 +155,35 @@ export default function UploadPage() {
 
         setForm(prev => {
 
-            const nextDepartment =
-                metadata.department_id?.value ?? prev.department;
+            const suggestedDepartment =
+                metadata.department_id?.value;
 
-            const departmentChanged =
-                nextDepartment !== prev.department;
+            const nextDepartment =
+                options.departmentOptions.some(
+                    option => option.value === suggestedDepartment
+                )
+                    ? suggestedDepartment
+                    : prev.department;
+
+            const suggestedCategory =
+                metadata.category?.value;
+
+            const nextCategory =
+                options.categoryOptions.some(
+                    option => option.value === suggestedCategory
+                )
+                    ? suggestedCategory
+                    : prev.category;
+
+            const suggestedFolder =
+                metadata.folder_id?.value;
+
+            const validFolder =
+                options.folderOptions.some(
+                    option =>
+                        option.value === suggestedFolder &&
+                        option.departmentId === nextDepartment
+                );
 
             return {
                 ...prev,
@@ -125,11 +195,14 @@ export default function UploadPage() {
                     nextDepartment,
 
                 category:
-                    metadata.category?.value ?? prev.category,
+                    nextCategory,
 
                 folder:
-                    metadata.folder_id?.value ??
-                    (departmentChanged ? "" : prev.folder),
+                    validFolder
+                        ? suggestedFolder
+                        : nextDepartment !== prev.department
+                            ? ""
+                            : prev.folder,
 
                 description:
                     metadata.description?.value ?? prev.description,
@@ -145,12 +218,31 @@ export default function UploadPage() {
     // Simulate document submission for frontend testing
     function handleSubmit() {
 
+        const validDepartment =
+            options.departmentOptions.some(
+                option => option.value === form.department
+            );
+
+        const validCategory =
+            options.categoryOptions.some(
+                option => option.value === form.category
+            );
+
+        const validFolder =
+            options.folderOptions.some(
+                option =>
+                    option.value === form.folder &&
+                    option.departmentId === form.department
+            );
+
         if (
             !file ||
+            optionsLoading ||
+            optionsError ||
             !form.documentName.trim() ||
-            !form.department ||
-            !form.category ||
-            !form.folder ||
+            !validDepartment ||
+            !validCategory ||
+            !validFolder ||
             !form.description.trim() ||
             !/^\d{4}(-(0[1-9]|1[0-2]))?$/.test(form.period.trim())
         ) {
@@ -159,11 +251,13 @@ export default function UploadPage() {
 
         setSubmission({
             uploadedBy: "Test User",
+
             dateSubmitted: new Date().toLocaleDateString("en-CA", {
                 year: "numeric",
                 month: "long",
                 day: "numeric"
             }),
+
             status: "Pending Review (Demo)"
         });
 
@@ -198,19 +292,15 @@ export default function UploadPage() {
                 <div className="upload-page__heading">
 
                     <h1 className="upload-page__title">
-
                         {currentStep === 3
                             ? "Submission Details"
                             : "Upload Document"}
-
                     </h1>
 
                     <p className="upload-page__description">
-
                         {currentStep === 3
                             ? "Review your document submission details."
                             : "Upload a document and confirm its information before submitting it for review."}
-
                     </p>
 
                 </div>
@@ -238,17 +328,54 @@ export default function UploadPage() {
 
                     {currentStep === 2 && file && (
 
-                        <ReviewStep
-                            file={file}
-                            form={form}
-                            onFormChange={handleFormChange}
-                            onBack={() => setCurrentStep(1)}
-                            suggestions={suggestions}
-                            aiStatus={aiStatus}
-                            onApplySuggestions={handleApplySuggestions}
-                            onRetrySuggestions={generateSuggestions}
-                            onSubmit={handleSubmit}
-                        />
+                        <>
+
+                            {optionsLoading && (
+
+                                <div
+                                    className="upload-page__options-message"
+                                    role="status"
+                                >
+                                    Loading document options...
+                                </div>
+
+                            )}
+
+                            {!optionsLoading && optionsError && (
+
+                                <div className="upload-page__options-error">
+
+                                    <p role="alert">
+                                        {optionsError}
+                                    </p>
+
+                                    <Button
+                                        variant="secondary"
+                                        onClick={fetchOptions}
+                                    >
+                                        Try Again
+                                    </Button>
+
+                                </div>
+
+                            )}
+
+                            <ReviewStep
+                                file={file}
+                                form={form}
+                                options={options}
+                                optionsLoading={optionsLoading}
+                                optionsError={optionsError}
+                                onFormChange={handleFormChange}
+                                onBack={() => setCurrentStep(1)}
+                                suggestions={suggestions}
+                                aiStatus={aiStatus}
+                                onApplySuggestions={handleApplySuggestions}
+                                onRetrySuggestions={generateSuggestions}
+                                onSubmit={handleSubmit}
+                            />
+
+                        </>
 
                     )}
 
@@ -257,6 +384,7 @@ export default function UploadPage() {
                         <SubmissionStep
                             file={file}
                             form={form}
+                            options={options}
                             submission={submission}
                             onHome={handleHome}
                             onManageDocuments={handleManageDocuments}
