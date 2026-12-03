@@ -179,6 +179,51 @@
     width: 14%;
 }
 
+.find-documents__search-bar {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+}
+
+.find-documents__search-bar .c-search__input {
+    font-size: 14px;
+    color: #171717;
+}
+
+.find-documents__file-link {
+    padding: 0;
+    border: none;
+    background: transparent;
+    font: inherit;
+    color: #055b40;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.find-documents__file-link:hover {
+    color: #07875a;
+}
+
+.find-documents__drawer-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.find-documents__drawer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(100%, 560px);
+    height: 100%;
+    overflow-y: auto;
+    background: #ffffff;
+}
+
 @media (max-width: 768px) {
     .find-documents__filters {
         grid-template-columns: repeat(2, minmax(0, 1fr));
