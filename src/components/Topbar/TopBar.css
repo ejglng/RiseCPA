@@ -4,7 +4,7 @@
     justify-content: space-between;
     width: 100%;
     padding: 10px 16px;
-    background-color: #005D40;
+    background-color: #005d40;
     box-sizing: border-box;
 }
 
@@ -40,15 +40,15 @@
     height: 32px;
     border-radius: 50%;
     border: none;
-    background-color: #98BFD6;
-    color: #173B49;
+    background-color: #98bfd6;
+    color: #173b49;
     font-size: 14px;
     cursor: pointer;
     margin-left: 10px;
 }
 
 .topbar__avatar:hover {
-    background-color: #B5D5E7;
+    background-color: #b5d5e7;
 }
 
 .topbar__notification {

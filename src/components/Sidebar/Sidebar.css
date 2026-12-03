@@ -5,10 +5,9 @@
     gap: 6px;
     width: 56px;
     padding: 8px 12px;
-    background-color: #2D322F;
+    background-color: #2d322f;
     flex-shrink: 0;
 }
-
 
 .sidebar-divider {
     width: 80%;

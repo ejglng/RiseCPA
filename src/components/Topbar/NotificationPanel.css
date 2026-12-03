@@ -15,7 +15,7 @@
 .notification-panel__title {
     font-size: 16px;
     font-weight: 600;
-    color: #2D322F;
+    color: #2d322f;
     margin: 0 0 16px;
 }
 
@@ -33,13 +33,13 @@
 }
 
 .notification-panel__item:hover {
-    background-color: #F5F5F5;
+    background-color: #f5f5f5;
 }
 
 .notification-panel__message {
     font-size: 14px;
     line-height: 1.5;
-    color: #2D322F;
+    color: #2d322f;
     margin: 0;
 }
 
@@ -48,4 +48,3 @@
     color: #626262;
     margin: 4px 0 0;
 }
-

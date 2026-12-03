@@ -9,14 +9,13 @@
 }
 
 .sidebar-item:hover {
-    background-color: #4B504D;
+    background-color: #4b504d;
     cursor: pointer;
 }
 
 .sidebar-item img {
     width: 27px;
     height: 27px;
-
 }
 
 .sidebar-item__tooltip {
@@ -27,7 +26,7 @@
     transform: translateY(-50%);
     margin-left: 8px;
     background-color: #ffffff;
-    color: #2D322F;
+    color: #2d322f;
     padding: 6px 10px;
     border-radius: 4px;
     font-size: 12px;
