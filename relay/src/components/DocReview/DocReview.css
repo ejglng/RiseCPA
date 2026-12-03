@@ -1,0 +1,60 @@
+
+.doc-review {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 0.6rem;
+    row-gap: 0.65rem;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 5.5rem;
+    padding: 0.9rem 1.1rem;
+    background-color: #f4f5f3;
+    border-radius: 0.2rem;
+    box-sizing: border-box;
+}
+
+.doc-review .file-icon {
+    grid-column: 1;
+    grid-row: 1;
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+}
+
+.doc-review__title {
+    grid-column: 2 / 4;
+    grid-row: 1;
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1.25;
+    color: #605e5c;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.doc-review__status {
+    grid-column: 1 / 3;
+    grid-row: 2;
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #186c42;
+}
+
+.doc-review__review-link {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: end;
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #186c42;
+    text-decoration: underline;
+    cursor: pointer;
+}

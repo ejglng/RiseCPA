@@ -1,0 +1,54 @@
+
+.action-tile {
+    background-color: #186c42;
+    color: #ffffff;
+    width: 16.5rem;
+    height: 8.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem 1rem;
+    border: none;
+    border-radius: 0.2rem;
+    text-align: center;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.action-tile:hover {
+    background-color: #005d40;
+}
+
+.action-tile__icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.action-tile__title {
+    font-weight: 600;
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+}
+
+.action-tile__desc {
+    font-weight: 100;
+    font-size: 0.95rem;
+    color: #ffffff;
+}
+
+.action-tile--link,
+.action-tile--link:visited,
+.action-tile--link:hover {
+    text-decoration: none;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.action-tile--link:focus-visible {
+    outline: 2px solid #287B58;
+    outline-offset: 3px;
+}
