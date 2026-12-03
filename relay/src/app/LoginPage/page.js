@@ -71,8 +71,8 @@ export default function LoginPage() {
 
             }
 
-            // Navigate to the homepage
-            router.replace("/");
+            // Navigate to the role-based homepage
+            router.replace("/HomePageLayout");
 
         } catch (error) {
 
@@ -275,7 +275,7 @@ export default function LoginPage() {
                         <span>Don't have an account?</span>
 
                         <TextLink
-                            href="#"
+                            href="/SignUpPage"
                             fontSize="14px"
                             fontWeight="500"
                         >

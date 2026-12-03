@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { useAuth } from "../../context/AuthContext";
 
 import "../SignUpPage/signup.css";
 import "./workspace-setup.css";
@@ -21,6 +22,7 @@ import {
 export default function WorkspaceSetupPage() {
 
     const router = useRouter();
+    const { refreshProfile } = useAuth();
 
     const [mode, setMode] = useState("select");
 
@@ -59,7 +61,7 @@ export default function WorkspaceSetupPage() {
 
             if (profile?.firm) {
 
-                router.replace("/");
+                router.replace("/HomePageLayout");
                 return;
 
             }
@@ -180,8 +182,11 @@ export default function WorkspaceSetupPage() {
 
             }
 
-            // Temporary homepage route
-            router.replace("/");
+            // Refresh the shared profile after workspace setup
+            await refreshProfile();
+
+            // Navigate to the role-based homepage
+            router.replace("/HomePageLayout");
 
         } catch (error) {
 
