@@ -227,3 +227,51 @@
 .homepage__doc-review-list > * {
     width: 100%;
 }
+
+/* Homepage search alignment */
+
+.homepage__search-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.homepage__searchbar-wrapper {
+    flex: 1;
+    min-width: 0;
+}
+
+.homepage__searchbar-wrapper .c-search {
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    background-color: #ffffff;
+    box-sizing: border-box;
+}
+
+.homepage__searchbar-wrapper .c-search__input {
+    font-size: 14px;
+    padding: 0;
+}
+
+.homepage__searchbar-wrapper .c-search__icon {
+    width: 20px;
+    height: 20px;
+    color: #287B58;
+}
+
+.homepage__search-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.homepage__filter-btn,
+.homepage__search-btn {
+    height: 40px;
+    padding: 0 20px;
+    font-size: 14px;
+    box-sizing: border-box;
+    white-space: nowrap;
+}

@@ -40,6 +40,8 @@
     background: transparent;
     font: inherit;
     font-size: 1.2em;
+    color: #2D322F;
+    caret-color: #2D322F;
 }
 
 .c-search__input::placeholder {

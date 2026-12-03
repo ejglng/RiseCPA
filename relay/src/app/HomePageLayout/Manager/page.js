@@ -1,6 +1,7 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import AppLayout from "../../../components/AppLayout/AppLayout";
 import SearchBar from "../../../components/SearchBar/SearchBar";
 import ActionTile from "../../../components/ActionTile/ActionTile";
@@ -120,11 +121,28 @@ const DOC_REVIEWS = [
 ];
 
 export default function AppLayoutTest() {
-  function handleSearchSubmit({ query, folder }) {
-    console.log("Search:", { query, folder });
-  }
 
-  return (
+    const router = useRouter();
+    const [keyword, setKeyword] = useState("");
+
+    // Navigate to the document search results
+    function handleSearchSubmit({ query }) {
+        const params = new URLSearchParams();
+
+        if (query.trim()) {
+            params.set("q", query.trim());
+        }
+
+        const search = params.toString();
+
+        router.push(
+            search
+                ? `/find-documents?${search}`
+                : "/find-documents"
+        );
+    }
+
+    return (
     <AppLayout>
       <div className='homepage__container'>
         <div className='homepage__content'>
@@ -133,34 +151,45 @@ export default function AppLayoutTest() {
           <div className='homepage__search-section'>
             <div className='homepage__searchbar-wrapper'>
               <SearchBar
-                placeholder='Search document'
-                showFolder={false}
-                showButton={false}
-                onSubmit={handleSearchSubmit}
+                  placeholder="Search document"
+                  showFolder={false}
+                  showButton={false}
+                  onSubmit={handleSearchSubmit}
+                  onQueryChange={setKeyword}
               />
             </div>
 
-            <div className='homepage__search-actions'>
-              <button
-                type='button'
-                className='homepage__filter-btn'
-              >
-                <span
-                  className='homepage__filter-icon'
-                  aria-hidden='true'
-                >
-                  &#9776;
-                </span>
-                Filter
-              </button>
+            
+            <div className="homepage__search-actions">
 
-              <button
-                type='button'
-                className='homepage__search-btn'
-              >
-                Search
-              </button>
+                <button
+                    type="button"
+                    className="homepage__filter-btn"
+                    onClick={() =>
+                        handleSearchSubmit({ query: keyword })
+                    }
+                >
+                    <span
+                        className="homepage__filter-icon"
+                        aria-hidden="true"
+                    >
+                        &#9776;
+                    </span>
+                    Filter
+                </button>
+
+                <button
+                    type="button"
+                    className="homepage__search-btn"
+                    onClick={() =>
+                        handleSearchSubmit({ query: keyword })
+                    }
+                >
+                    Search
+                </button>
+
             </div>
+
           </div>
 
           <div className='homepage__actions-section'>

@@ -28,6 +28,7 @@ export default function SearchBar({
     onSubmit,
     onQueryChange,
     className = "",
+    value
 }) {
     function handleSubmit(event) {
         event.preventDefault();
@@ -69,11 +70,12 @@ export default function SearchBar({
 
             <div className='c-search__controls'>
                 <input
-                    className='c-search__input'
-                    type='text'
-                    name='query'
+                    className="c-search__input"
+                    type="text"
+                    name="query"
                     placeholder={placeholder}
                     aria-label={placeholder}
+                    value={value}
                     onChange={
                         onQueryChange
                             ? (e) => onQueryChange(e.target.value)
