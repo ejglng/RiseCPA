@@ -119,7 +119,7 @@ const DOC_REVIEWS = [
   },
 ];
 
-export default function AppLayoutTest() {
+export default function Homepage() {
   function handleSearchSubmit({ query, folder }) {
     console.log("Search:", { query, folder });
   }
@@ -161,12 +161,7 @@ export default function AppLayoutTest() {
                 type='button'
                 className='homepage__filter-btn'
               >
-                <span
-                  className='homepage__filter-icon'
-                  aria-hidden='true'
-                >
-                  &#9776;
-                </span>
+                <span className='homepage__filter-icon'>&#9776;</span>
                 Filter
               </button>
 
@@ -193,7 +188,7 @@ export default function AppLayoutTest() {
           </div>
 
           <div className='homepage__content-columns'>
-            <div className='homepage__quick-access-col'>
+            <div className='homepage__quick-access-column'>
               <p className='homepage__section-heading'>Quick links</p>
 
               <div className='homepage__bottom-sub-columns'>
@@ -293,7 +288,7 @@ export default function AppLayoutTest() {
               </div>
             </div>
 
-            <div className='homepage__pending-col'>
+            <div className='homepage__pending-column'>
               <p className='homepage__section-heading'>
                 Pending Review &amp; Publish
               </p>
