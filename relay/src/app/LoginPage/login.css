@@ -130,3 +130,42 @@
     gap: 6px;
     font-size: 14px;
 }
+
+/* Tablet layout */
+@media (max-width: 1024px) {
+
+    .login__brand {
+        width: 55%;
+        padding: 24px;
+    }
+
+    .login__panel {
+        width: 45%;
+        padding: 24px;
+    }
+
+    .login__logo {
+        max-width: 100%;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+
+    .login {
+        flex-direction: column;
+    }
+
+    .login__brand {
+        display: none;
+    }
+
+    .login__panel {
+        width: 100%;
+        padding: 24px;
+    }
+
+    .login__content {
+        padding: 32px 0;
+    }
+}
