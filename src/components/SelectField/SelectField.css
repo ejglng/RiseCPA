@@ -1,0 +1,34 @@
+.select-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.select-field__label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.select-field__input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #171717;
+    appearance: auto;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background-color: #ffffff;
+    cursor: pointer;
+}
+
+.select-field__input:focus {
+    outline: none;
+    box-shadow: inset 0 -2px 0 #07875a;
+}
+
+.select-field__input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
