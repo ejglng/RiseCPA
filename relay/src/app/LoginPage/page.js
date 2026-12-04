@@ -22,7 +22,7 @@ export default function LoginPage() {
     const [errorMessage, setErrorMessage] = useState("");
     const [isLoading, setIsLoading] = useState(false);
 
-    // Handle login form submission
+
     async function handleSubmit(event) {
 
         event.preventDefault();
@@ -31,7 +31,6 @@ export default function LoginPage() {
 
         setErrorMessage("");
 
-        // Validate required fields
         if (!email.trim() || !password) {
 
             setErrorMessage(
@@ -42,7 +41,6 @@ export default function LoginPage() {
 
         }
 
-        // Validate email format
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
 
             setErrorMessage(
@@ -57,13 +55,11 @@ export default function LoginPage() {
 
         try {
 
-            // Authenticate the user and retrieve their profile
             const profile = await signIn(
                 email.trim(),
                 password
             );
 
-            // Check whether the user has joined a firm
             if (!profile?.firm) {
 
                 setErrorMessage(
@@ -74,7 +70,6 @@ export default function LoginPage() {
 
             }
 
-            // Navigate to the homepage
             router.replace("/");
 
         } catch (error) {
@@ -83,7 +78,6 @@ export default function LoginPage() {
 
             const message = error.message || "";
 
-            // Handle invalid login credentials
             if (
                 error.code === "invalid_credentials" ||
                 message.toLowerCase().includes(
@@ -95,7 +89,6 @@ export default function LoginPage() {
                     "Invalid email or password. Please try again."
                 );
 
-            // Handle unconfirmed email addresses
             } else if (
                 error.code === "email_not_confirmed" ||
                 message.toLowerCase().includes(
@@ -107,7 +100,6 @@ export default function LoginPage() {
                     "Please confirm your email address before logging in."
                 );
 
-            // Handle network or configuration errors
             } else if (
                 error.code === "config" ||
                 message.toLowerCase().includes("fetch") ||
@@ -118,7 +110,6 @@ export default function LoginPage() {
                     "Unable to connect to the server. Please try again later."
                 );
 
-            // Handle unexpected errors
             } else {
 
                 setErrorMessage(
