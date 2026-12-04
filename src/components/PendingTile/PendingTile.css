@@ -1,0 +1,28 @@
+.pending-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  width: 12rem;
+  height: 6rem;
+  padding: 0.85rem 1.1rem;
+  background-color: #186c42;
+  color: #ffffff;
+  border-radius: 0.2rem;
+  box-sizing: border-box;
+}
+
+.pending-tile__amount {
+  margin: 0 0 0.2rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.pending-tile__action {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #e6f0d5;
+}
