@@ -195,12 +195,7 @@ export default function Homepage() {
                     <p className='homepage__subsection-title'>
                       Company Policies
                     </p>
-                    <a
-                      href='#company-policies'
-                      className='homepage__see-all'
-                    >
-                      See all
-                    </a>
+                    <a className='homepage__see-all'>See all</a>
                   </div>
 
                   <div className='homepage__sub-list'>
@@ -218,12 +213,7 @@ export default function Homepage() {
                 <div className='homepage__subsection'>
                   <div className='homepage__subsection-header'>
                     <p className='homepage__subsection-title'>SOPs</p>
-                    <a
-                      href='#sops'
-                      className='homepage__see-all'
-                    >
-                      See all
-                    </a>
+                    <a className='homepage__see-all'>See all</a>
                   </div>
 
                   <div className='homepage__sub-list'>
@@ -241,12 +231,7 @@ export default function Homepage() {
                 <div className='homepage__subsection'>
                   <div className='homepage__subsection-header'>
                     <p className='homepage__subsection-title'>How-to Guides</p>
-                    <a
-                      href='#how-to-guides'
-                      className='homepage__see-all'
-                    >
-                      See all
-                    </a>
+                    <a className='homepage__see-all'>See all</a>
                   </div>
 
                   <div className='homepage__sub-list'>
@@ -264,18 +249,13 @@ export default function Homepage() {
                 <div className='homepage__subsection'>
                   <div className='homepage__subsection-header'>
                     <p className='homepage__subsection-title'>IT Tickets</p>
-                    <a
-                      href='#it-tickets'
-                      className='homepage__see-all'
-                    >
-                      See all
-                    </a>
+                    <a className='homepage__see-all'>See all</a>
                   </div>
 
                   <div className='homepage__sub-list'>
-                    {IT_TICKETS.map((item, idx) => (
+                    {IT_TICKETS.map((item) => (
                       <QuickAccessItem
-                        key={`${item.title}-${idx}`}
+                        key={item.title}
                         title={item.title}
                         desc={item.desc}
                         fileIcon={item.fileIcon}
