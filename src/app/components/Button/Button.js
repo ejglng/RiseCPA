@@ -1,3 +1,5 @@
+import "./button.css";
+
 function Button({
     varient = "primary",
     size = "medium",
