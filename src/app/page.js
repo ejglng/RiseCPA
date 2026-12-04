@@ -1,12 +1,12 @@
 "use client";
 
 import React from "react";
-import AppLayout from "../../components/AppLayout/AppLayout";
-import SearchBar from "../../components/SearchBar/SearchBar";
-import ActionTile from "../../components/ActionTile/ActionTile";
-import PendingTile from "../../components/PendingTile/PendingTile";
-import QuickAccessItem from "../../components/QuickAccessItem/QuickAccessItem";
-import DocReview from "../../components/DocReview/DocReview";
+import AppLayout from "../components/AppLayout/AppLayout";
+import SearchBar from "../components/SearchBar/SearchBar";
+import ActionTile from "../components/ActionTile/ActionTile";
+import PendingTile from "../components/PendingTile/PendingTile";
+import QuickAccessItem from "../components/QuickAccessItem/QuickAccessItem";
+import DocReview from "../components/DocReview/DocReview";
 // import DocDetails from "../../components/DocDetails/DocDetails";
 import "./homepage.css";
 
