@@ -1,0 +1,57 @@
+/* an import would be used here for variables, mainly colour. for now manually typing them out until that file is created/used */
+* {
+    box-sizing: border-box;
+    --primary-colour: #87b04b;
+    --secondary-colour: #616261;
+    --danger-colour: #eb4034;
+}
+
+.button {
+    width: fit-content;
+    height: fit-content;
+    padding: 2px;
+    border-radius: 4px;
+    &* {
+        display: inline-block;
+    }
+    color: #fff;
+}
+
+/* varients */
+.button--primary {
+    background-color: var(--primary-colour);
+}
+.button--secondary {
+    background-color: var(--secondary-colour);
+}
+.button--outline {
+    color: #000;
+    border: 2px solid var(--secondary-colour);
+}
+.button--ghost {
+    color: #000;
+}
+.button--danger {
+    background-color: var(--danger-colour);
+}
+
+/* sizes */
+.button--small {
+    font-size: 12px;
+}
+.button--medium {
+    font-size: 16px;
+}
+.button__block {
+    width: unset;
+    height: unset;
+    text-align: center;
+}
+
+/* modifiers */
+.button--sharp-corners {
+    border-radius: 0;
+}
+.button--extend-width {
+    width: 100%;
+}
