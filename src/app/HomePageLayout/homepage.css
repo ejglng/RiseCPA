@@ -120,11 +120,11 @@
   gap: 2.2rem;
 }
 
-.homepage__quick-access-col {
+.homepage__quick-access-column {
   flex: 2;
 }
 
-.homepage__pending-col {
+.homepage__pending-column {
   flex: 1;
 }
 
