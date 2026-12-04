@@ -5,9 +5,8 @@ import { useRouter } from "next/navigation";
 import AppLayout from "../../../components/AppLayout/AppLayout";
 import SearchBar from "../../../components/SearchBar/SearchBar";
 import ActionTile from "../../../components/ActionTile/ActionTile";
-import PendingTile from "../../../components/PendingTile/PendingTile";
 import QuickAccessItem from "../../../components/QuickAccessItem/QuickAccessItem";
-import DocReview from "../../../components/DocReview/DocReview";
+import PendingReviewPanel from "../../../components/PendingReviewPanel/PendingReviewPanel";
 import "./homepage.css";
 import HomepageHeader from "../../../components/HomepageHeader/HomepageHeader";
 
@@ -96,29 +95,29 @@ const IT_TICKETS = [
   },
 ];
 
-const PENDING_TILES = [
-  {
-    amount: "02",
-    action: "In Review",
-  },
-  {
-    amount: "04",
-    action: "Ready to Publish",
-  },
-];
+// const PENDING_TILES = [
+//   {
+//     amount: "02",
+//     action: "In Review",
+//   },
+//   {
+//     amount: "04",
+//     action: "Ready to Publish",
+//   },
+// ];
 
-const DOC_REVIEWS = [
-  {
-    title: "Employee Policy Manual",
-    status: "Pending Review",
-    fileIcon: "/icons/file-word.svg",
-  },
-  {
-    title: "Expense Form v2",
-    status: "Ready to Publish",
-    fileIcon: "/icons/file-excel.svg",
-  },
-];
+// const DOC_REVIEWS = [
+//   {
+//     title: "Employee Policy Manual",
+//     status: "Pending Review",
+//     fileIcon: "/icons/file-word.svg",
+//   },
+//   {
+//     title: "Expense Form v2",
+//     status: "Ready to Publish",
+//     fileIcon: "/icons/file-excel.svg",
+//   },
+// ];
 
 export default function AppLayoutTest() {
 
@@ -309,7 +308,7 @@ export default function AppLayoutTest() {
               </div>
             </div>
 
-            <div className='homepage__pending-col'>
+            {/* <div className='homepage__pending-col'>
               <p className='homepage__section-heading'>
                 Pending Review &amp; Publish
               </p>
@@ -334,7 +333,8 @@ export default function AppLayoutTest() {
                   />
                 ))}
               </div>
-            </div>
+            </div> */}
+            <PendingReviewPanel />
           </div>
         </div>
       </div>

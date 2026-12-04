@@ -677,8 +677,9 @@ export default function UploadPage() {
     // Navigate to home page
     function handleHome() {
 
-        router.push("/HomePageLayout");
+        handleCancel();
 
+        router.push("/HomePageLayout");
     }
 
     // Navigate to manage documents
