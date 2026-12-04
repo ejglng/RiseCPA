@@ -1,16 +1,16 @@
 function Button({
     varient = "primary",
     size = "medium",
-    click = () => {},
+    onClick = () => {},
     ...props
 }) {
     return (
         <button
-            onClick={click}
+            onClick={onClick}
             className={`button button__${varient} button__${size}`}
             {...props}
         >
-            (children)
+            {children}
         </button>
     );
 }
