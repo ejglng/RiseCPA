@@ -78,9 +78,9 @@ export async function joinFirm(inviteCode, fullName) {
   return data;
 }
 
-export async function createFirm({ firmName, fullName, role = 'partner', theme = 'product' }) {
+export async function createFirm({ firmName, fullName, role = 'partner' }) {
   const data = unwrap(await client().rpc('create_firm', {
-    p_firm_name: firmName, p_full_name: fullName, p_role: role, p_theme: theme,
+    p_firm_name: firmName, p_full_name: fullName, p_role: role,
   }));
   meCache = null;
   return data;

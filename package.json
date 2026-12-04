@@ -6,11 +6,17 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:reset": "supabase db reset",
+    "db:push": "supabase db push",
+    "db:dump": "supabase db dump --local --schema public,private -f supabase/schema.sql",
+    "db:test": "for f in supabase/tests/*.sql; do psql postgresql://postgres:postgres@127.0.0.1:54322/postgres -1 -q -v ON_ERROR_STOP=1 -f \"$f\" || exit 1; done",
+    "seed": "node --env-file=.env.seed scripts/seed.mjs",
+    "smoke": "node --env-file=.env.local scripts/smoke-test.mjs"
   },
   "dependencies": {
     "@fluentui/react-components": "^9.75.2",
-    "@supabase/supabase-js": "^2.119.2",
+    "@supabase/supabase-js": "^2.120.0",
     "client-only": "^0.0.1",
     "next": "16.4.6",
     "react": "19.3.0",
